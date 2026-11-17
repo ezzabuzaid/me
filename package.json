@@ -11,6 +11,7 @@
 		"dev": "astro dev",
 		"format": "biome format --write .",
 		"lint": "biome lint --write .",
+		"prepare": "git config core.hooksPath .husky || exit 0",
 		"preview": "wrangler pages dev ./dist",
 		"start": "astro dev"
 	},
@@ -52,8 +53,16 @@
 	},
 	"devDependencies": {
 		"@types/node": "^22.15.21",
+		"@zukhruf/git-hooks": "^0.8.25",
 		"prettier": "3.6.2",
 		"prettier-plugin-astro": "0.14.1",
 		"wrangler": "^4.16.1"
+	},
+	"allowScripts": {
+		"@tailwindcss/oxide": false,
+		"esbuild": true,
+		"fsevents": false,
+		"sharp": false,
+		"workerd": true
 	}
 }
