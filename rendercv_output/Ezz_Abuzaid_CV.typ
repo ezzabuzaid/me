@@ -236,18 +236,6 @@ Software engineer since 2016, focused on measuring and improving AI systems. I b
   ],
 )
 
-== Writing
-
-- #link("https://ezz.sh/posts/harness-led-fine-tuning")[Harness-led Fine-tuning] (Nov 2026)
-
-- #link("https://ezz.sh/posts/agent_vs_harness")[Agent vs Harness: What's the Difference?] (Jan 2026)
-
-- #link("https://ezz.sh/posts/text-2-sql")[Build a Text-to-SQL Agent with LLMs] (Nov 2025)
-
-- #link("https://ezz.sh/posts/backtranslation")[Backtranslation for Data Augmentation in NLP] (Jan 2025)
-
-- #link("https://ezz.sh/posts/gentle-introduction-to-typescript-compiler-api")[TypeScript Compiler API: A Practical Guide] (Nov 2023)
-
 == Community
 
 #regular-entry(

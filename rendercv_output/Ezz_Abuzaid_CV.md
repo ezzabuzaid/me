@@ -94,17 +94,6 @@ Two-way compiler between TypeScript and OpenAPI
 
 
 
-# Writing
-- [Harness-led Fine-tuning](https://ezz.sh/posts/harness-led-fine-tuning) (Nov 2026)
-
-- [Agent vs Harness: What's the Difference?](https://ezz.sh/posts/agent_vs_harness) (Jan 2026)
-
-- [Build a Text-to-SQL Agent with LLMs](https://ezz.sh/posts/text-2-sql) (Nov 2025)
-
-- [Backtranslation for Data Augmentation in NLP](https://ezz.sh/posts/backtranslation) (Jan 2025)
-
-- [TypeScript Compiler API: A Practical Guide](https://ezz.sh/posts/gentle-introduction-to-typescript-compiler-api) (Nov 2023)
-
 # Community
 ## **Founder**, [The Agent Lab](https://theagentlab.dev) -- Amman, Jordan
 
