@@ -49,8 +49,19 @@
         <li>GitHub: <a href="https://github.com/ezzabuzaid">ezzabuzaid</a></li>
         </ul>
         <h1>Summary</h1>
-        <p>Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. At Phi Science I build health products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI builders community in Amman.</p>
-        <h1>Evaluation and research tooling</h1>
+        <p>Software engineer since 2016, focused on measuring and improving AI systems. I build the tooling for it as open-source TypeScript. littlebit tunes hyperparameters by design of experiments, capricious evaluates retrieval, and DeepAgents runs agents with managed context. My foundation is compilers and code generation. At Phi Science I build health products, including Meddit, an AI clinical decision-support tool.</p>
+        <h1>Tuning and evaluation</h1>
+        <h2><strong><a href="https://github.com/januarylabs/zukhruf/tree/main/packages/search-space">littlebit</a></strong></h2>
+        <p>Dec 2026 – present</p>
+        <p>Hyperparameter-tuning framework built on design of experiments; its search-space core is on npm as <code>@zukhruf/search-space</code></p>
+        <ul>
+        <li>
+        <p>Typed search space with conditional factors and bans, exact size counts, and a cited source for every level (a paper, a code line, a leading tool's default)</p>
+        </li>
+        <li>
+        <p>Designs from full grid and random or log-scale sampling to covering arrays, screening, fractional factorials and response surfaces; run order randomized with replicates and blocks</p>
+        </li>
+        </ul>
         <h2><strong><a href="https://github.com/ezzabuzaid/capricious">capricious</a></strong></h2>
         <p>Dec 2026 – present</p>
         <p>Declarative evaluation of retrieval systems</p>
@@ -74,7 +85,7 @@
         <ul>
         <li>Sweeps quantizations and settings through llama-bench and reports swap growth as the main metric, since raw tok/s hides paging. A 12B model "ran" at 0.20 tok/s while it thrashed swap</li>
         </ul>
-        <h1>Agents and infrastructure</h1>
+        <h1>Agent systems</h1>
         <h2><strong><a href="https://github.com/januarylabs/deepagents">DeepAgents</a></strong></h2>
         <p>July 2025 – present</p>
         <p>TypeScript workspace for agent systems — 16 packages</p>
@@ -88,7 +99,7 @@
         </ul>
         <h2><strong><a href="https://github.com/ezzabuzaid/context-compiler">Context Compiler</a> and <a href="https://github.com/ezzabuzaid/elt">elt</a></strong></h2>
         <p>Sept 2026 – present</p>
-        <p>Personal-data warehouse for agents</p>
+        <p>Data layer for agents, a personal-data warehouse</p>
         <ul>
         <li>
         <p>A CLI that imports a Mac's apps (Mail, Messages, Notes, Calendar, Safari, WhatsApp, Slack, Teams and more) into one Postgres database and keeps it current, so an agent can query it read-only</p>
@@ -96,12 +107,6 @@
         <li>
         <p><code>elt</code>: the incremental ELT library under it, with SQLite and Postgres destinations and checkpoints per copy</p>
         </li>
-        </ul>
-        <h2><strong><a href="https://github.com/januarylabs/zukhruf">zukhruf</a></strong></h2>
-        <p>Oct 2026 – present</p>
-        <p>Small Node.js libraries, 52 packages</p>
-        <ul>
-        <li>Includes a mutex with interchangeable lock stores and fencing tokens, evaluation metrics and statistics, and SQLite queues, snapshots and change feeds</li>
         </ul>
         <h1>Compilers and code generation</h1>
         <h2><strong><a href="https://github.com/januarylabs/sdk-it">SDK-IT</a></strong></h2>
@@ -142,7 +147,7 @@
         <h1>Experience</h1>
         <h2><strong>AI Engineer</strong>, Phi Science Institute -- Amman, Jordan</h2>
         <p>May 2024 – present</p>
-        <p>AI and deep-tech education across the Arab region; I build its health products</p>
+        <p>Research and education institute in the Arab region; I build its health products</p>
         <ul>
         <li>
         <p><a href="https://www.meddit.ai">Meddit</a>: clinical decision support for US clinicians, grounded in RxNorm and FDA drug labels (2026 – present)</p>
@@ -178,7 +183,7 @@
         <p>Jan 2017 – Mar 2019</p>
         <p>Built a food-delivery app from scratch in Node.js, TypeScript and Angular</p>
         <h1>Skills</h1>
-        <p><strong>AI:</strong> Agent harnesses, context engineering, retrieval and retrieval evaluation (TREC, LLM judges), local inference (llama.cpp)</p>
+        <p><strong>AI:</strong> Hyperparameter tuning (design of experiments), retrieval evaluation (TREC, LLM judges), agent harnesses, context engineering, local inference (llama.cpp)</p>
         <p><strong>Compilers:</strong> Parsers, code generation, TypeScript Compiler API, ESLint rules</p>
         <p><strong>Languages:</strong> TypeScript, SQL, C#</p>
         <p><strong>Systems:</strong> Node.js, PostgreSQL, SQLite, Docker, Nix</p>

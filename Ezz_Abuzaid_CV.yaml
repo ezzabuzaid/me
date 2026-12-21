@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.6/schema.json
 cv:
   name: Ezz Abuzaid
-  headline: Software Engineer — AI agents and evaluation
+  headline: Software Engineer — measuring and improving AI systems
   location: Amman, Jordan
   email: ezzabuzaid@gmail.com
   phone: "+962792807794"
@@ -13,16 +13,28 @@ cv:
       username: ezzabuzaid
   sections:
     summary:
-      - Software engineer since 2016. I build agent harnesses and the tooling
-        that measures them, in TypeScript and in the open. Recent work is
-        evaluation-first. A retrieval-evaluation engine, MTEB's retrieval
-        evaluation ported to TypeScript, and benchmarks of local models on
-        consumer hardware. Earlier work is compilers. Parsers, code generators
-        and TypeScript Compiler API tooling. At Phi Science I build health
-        products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI
-        builders community in Amman.
+      - Software engineer since 2016, focused on measuring and improving AI
+        systems. I build the tooling for it as open-source TypeScript.
+        littlebit tunes hyperparameters by design of experiments, capricious
+        evaluates retrieval, and DeepAgents runs agents with managed context.
+        My foundation is compilers and code generation. At Phi Science I build
+        health products, including Meddit, an AI clinical decision-support
+        tool.
 
-    Evaluation and research tooling:
+    Tuning and evaluation:
+      - name: "[littlebit](https://github.com/januarylabs/zukhruf/tree/main/packages/search-space)"
+        start_date: 2026-12
+        end_date: present
+        summary: Hyperparameter-tuning framework built on design of experiments;
+          its search-space core is on npm as `@zukhruf/search-space`
+        highlights:
+          - Typed search space with conditional factors and bans, exact size
+            counts, and a cited source for every level (a paper, a code line, a
+            leading tool's default)
+          - Designs from full grid and random or log-scale sampling to covering
+            arrays, screening, fractional factorials and response surfaces; run
+            order randomized with replicates and blocks
+
       - name: "[capricious](https://github.com/ezzabuzaid/capricious)"
         start_date: 2026-12
         end_date: present
@@ -49,7 +61,7 @@ cv:
             swap growth as the main metric, since raw tok/s hides paging. A
             12B model "ran" at 0.20 tok/s while it thrashed swap
 
-    Agents and infrastructure:
+    Agent systems:
       - name: "[DeepAgents](https://github.com/januarylabs/deepagents)"
         start_date: 2025-07
         end_date: present
@@ -64,22 +76,13 @@ cv:
           and [elt](https://github.com/ezzabuzaid/elt)"
         start_date: 2026-09
         end_date: present
-        summary: Personal-data warehouse for agents
+        summary: Data layer for agents, a personal-data warehouse
         highlights:
           - A CLI that imports a Mac's apps (Mail, Messages, Notes, Calendar,
             Safari, WhatsApp, Slack, Teams and more) into one Postgres database
             and keeps it current, so an agent can query it read-only
           - "`elt`: the incremental ELT library under it, with SQLite and
             Postgres destinations and checkpoints per copy"
-
-      - name: "[zukhruf](https://github.com/januarylabs/zukhruf)"
-        start_date: 2026-10
-        end_date: present
-        summary: Small Node.js libraries, 52 packages
-        highlights:
-          - Includes a mutex with interchangeable lock stores and fencing
-            tokens, evaluation metrics and statistics, and SQLite queues,
-            snapshots and change feeds
 
     Compilers and code generation:
       - name: "[SDK-IT](https://github.com/januarylabs/sdk-it)"
@@ -116,7 +119,7 @@ cv:
         start_date: 2024-05
         end_date: present
         location: Amman, Jordan
-        summary: AI and deep-tech education across the Arab region; I build its
+        summary: Research and education institute in the Arab region; I build its
           health products
         highlights:
           - "[Meddit](https://www.meddit.ai): clinical decision support for US
@@ -160,8 +163,9 @@ cv:
 
     skills:
       - label: AI
-        details: Agent harnesses, context engineering, retrieval and
-          retrieval evaluation (TREC, LLM judges), local inference (llama.cpp)
+        details: Hyperparameter tuning (design of experiments), retrieval
+          evaluation (TREC, LLM judges), agent harnesses, context engineering,
+          local inference (llama.cpp)
       - label: Compilers
         details: Parsers, code generation, TypeScript Compiler API, ESLint rules
       - label: Languages

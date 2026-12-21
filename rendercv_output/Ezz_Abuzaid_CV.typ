@@ -85,7 +85,7 @@
 
 = Ezz Abuzaid
 
-  #headline([Software Engineer — AI agents and evaluation])
+  #headline([Software Engineer — measuring and improving AI systems])
 
 #connections(
   [#connection-with-icon("location-dot")[Amman, Jordan]],
@@ -99,9 +99,28 @@
 
 == Summary
 
-Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. At Phi Science I build health products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI builders community in Amman.
+Software engineer since 2016, focused on measuring and improving AI systems. I build the tooling for it as open-source TypeScript. littlebit tunes hyperparameters by design of experiments, capricious evaluates retrieval, and DeepAgents runs agents with managed context. My foundation is compilers and code generation. At Phi Science I build health products, including Meddit, an AI clinical decision-support tool.
 
-== Evaluation and research tooling
+== Tuning and evaluation
+
+#regular-entry(
+  [
+    #strong[#link("https://github.com/januarylabs/zukhruf/tree/main/packages/search-space")[littlebit]]
+
+  ],
+  [
+    Dec 2026 – present
+
+  ],
+  main-column-second-row: [
+    #summary[Hyperparameter-tuning framework built on design of experiments; its search-space core is on npm as `@zukhruf/search-space`]
+
+    - Typed search space with conditional factors and bans, exact size counts, and a cited source for every level (a paper, a code line, a leading tool's default)
+
+    - Designs from full grid and random or log-scale sampling to covering arrays, screening, fractional factorials and response surfaces; run order randomized with replicates and blocks
+
+  ],
+)
 
 #regular-entry(
   [
@@ -156,7 +175,7 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
   ],
 )
 
-== Agents and infrastructure
+== Agent systems
 
 #regular-entry(
   [
@@ -187,28 +206,11 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
 
   ],
   main-column-second-row: [
-    #summary[Personal-data warehouse for agents]
+    #summary[Data layer for agents, a personal-data warehouse]
 
     - A CLI that imports a Mac's apps (Mail, Messages, Notes, Calendar, Safari, WhatsApp, Slack, Teams and more) into one Postgres database and keeps it current, so an agent can query it read-only
 
     - `elt`: the incremental ELT library under it, with SQLite and Postgres destinations and checkpoints per copy
-
-  ],
-)
-
-#regular-entry(
-  [
-    #strong[#link("https://github.com/januarylabs/zukhruf")[zukhruf]]
-
-  ],
-  [
-    Oct 2026 – present
-
-  ],
-  main-column-second-row: [
-    #summary[Small Node.js libraries, 52 packages]
-
-    - Includes a mutex with interchangeable lock stores and fencing tokens, evaluation metrics and statistics, and SQLite queues, snapshots and change feeds
 
   ],
 )
@@ -275,7 +277,7 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
 
   ],
   main-column-second-row: [
-    #summary[AI and deep-tech education across the Arab region; I build its health products]
+    #summary[Research and education institute in the Arab region; I build its health products]
 
     - #link("https://www.meddit.ai")[Meddit]: clinical decision support for US clinicians, grounded in RxNorm and FDA drug labels (2026 – present)
 
@@ -341,7 +343,7 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
 
 == Skills
 
-#strong[AI:] Agent harnesses, context engineering, retrieval and retrieval evaluation (TREC, LLM judges), local inference (llama.cpp)
+#strong[AI:] Hyperparameter tuning (design of experiments), retrieval evaluation (TREC, LLM judges), agent harnesses, context engineering, local inference (llama.cpp)
 
 #strong[Compilers:] Parsers, code generation, TypeScript Compiler API, ESLint rules
 
