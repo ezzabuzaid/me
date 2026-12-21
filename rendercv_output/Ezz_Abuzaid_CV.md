@@ -36,16 +36,6 @@ Declarative evaluation of retrieval systems
 
 
 
-## **[MTEB in TypeScript](https://github.com/ezzabuzaid/mteb)**
-
-Dec 2026
-
-MTEB's retrieval and reranking evaluation, ported from Python
-
-- Scores each ranked list as trec_eval does and compares runs, on `@zukhruf/evals`
-
-
-
 ## **[llm-fit-bench](https://github.com/ezzabuzaid/llm-fit-bench)**
 
 June 2026

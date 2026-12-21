@@ -46,13 +46,6 @@ cv:
             from a lock, and fills unjudged documents with a rubric LLM judge
             (UMBRELA)
 
-      - name: "[MTEB in TypeScript](https://github.com/ezzabuzaid/mteb)"
-        date: 2026-12
-        summary: MTEB's retrieval and reranking evaluation, ported from Python
-        highlights:
-          - Scores each ranked list as trec_eval does and compares runs, on
-            `@zukhruf/evals`
-
       - name: "[llm-fit-bench](https://github.com/ezzabuzaid/llm-fit-bench)"
         date: 2026-06
         summary: Measures which GGUF quantization of a model really runs on a given machine

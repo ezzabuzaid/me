@@ -143,23 +143,6 @@ Software engineer since 2016, focused on measuring and improving AI systems. I b
 
 #regular-entry(
   [
-    #strong[#link("https://github.com/ezzabuzaid/mteb")[MTEB in TypeScript]]
-
-  ],
-  [
-    Dec 2026
-
-  ],
-  main-column-second-row: [
-    #summary[MTEB's retrieval and reranking evaluation, ported from Python]
-
-    - Scores each ranked list as trec\_eval does and compares runs, on `@zukhruf/evals`
-
-  ],
-)
-
-#regular-entry(
-  [
     #strong[#link("https://github.com/ezzabuzaid/llm-fit-bench")[llm-fit-bench]]
 
   ],
