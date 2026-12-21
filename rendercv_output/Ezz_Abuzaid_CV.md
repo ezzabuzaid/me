@@ -9,7 +9,7 @@
 
 
 # Summary
-Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. I founded The Agent Lab, an AI builders community in Amman.
+Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. At Phi Science I build health products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI builders community in Amman.
 
 # Evaluation and research tooling
 ## **[capricious](https://github.com/ezzabuzaid/capricious)**
@@ -92,16 +92,6 @@ Two-way compiler between TypeScript and OpenAPI
 
 
 
-## **January**
-
-Jan 2023
-
-Low-code backend platform
-
-- A declarative DSL with its own parser and code generator that emits a deployable TypeScript backend project
-
-
-
 # Writing
 - [Harness-led Fine-tuning](https://ezz.sh/posts/harness-led-fine-tuning) (Nov 2026)
 
@@ -127,7 +117,13 @@ Oct 2025 – present
 
 May 2024 – present
 
-AI and deep-tech education across the Arab region
+AI and deep-tech education across the Arab region; I build its health products
+
+- [Meddit](https://www.meddit.ai): clinical decision support for US clinicians, grounded in RxNorm and FDA drug labels (2026 – present)
+
+- A telehealth platform in Saudi Arabia with patient, doctor, coordinator and home-care apps (2025)
+
+- A marketplace for field medical services in Saudi Arabia with customer, provider and admin apps (2025)
 
 
 

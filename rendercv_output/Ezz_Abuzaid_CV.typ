@@ -99,7 +99,7 @@
 
 == Summary
 
-Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. I founded The Agent Lab, an AI builders community in Amman.
+Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. At Phi Science I build health products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI builders community in Amman.
 
 == Evaluation and research tooling
 
@@ -234,23 +234,6 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
   ],
 )
 
-#regular-entry(
-  [
-    #strong[January]
-
-  ],
-  [
-    Jan 2023
-
-  ],
-  main-column-second-row: [
-    #summary[Low-code backend platform]
-
-    - A declarative DSL with its own parser and code generator that emits a deployable TypeScript backend project
-
-  ],
-)
-
 == Writing
 
 - #link("https://ezz.sh/posts/harness-led-fine-tuning")[Harness-led Fine-tuning] (Nov 2026)
@@ -292,7 +275,13 @@ Software engineer since 2016. I build agent harnesses and the tooling that measu
 
   ],
   main-column-second-row: [
-    #summary[AI and deep-tech education across the Arab region]
+    #summary[AI and deep-tech education across the Arab region; I build its health products]
+
+    - #link("https://www.meddit.ai")[Meddit]: clinical decision support for US clinicians, grounded in RxNorm and FDA drug labels (2026 – present)
+
+    - A telehealth platform in Saudi Arabia with patient, doctor, coordinator and home-care apps (2025)
+
+    - A marketplace for field medical services in Saudi Arabia with customer, provider and admin apps (2025)
 
   ],
 )

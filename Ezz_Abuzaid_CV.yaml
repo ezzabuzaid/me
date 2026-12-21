@@ -18,7 +18,8 @@ cv:
         evaluation-first. A retrieval-evaluation engine, MTEB's retrieval
         evaluation ported to TypeScript, and benchmarks of local models on
         consumer hardware. Earlier work is compilers. Parsers, code generators
-        and TypeScript Compiler API tooling. I founded The Agent Lab, an AI
+        and TypeScript Compiler API tooling. At Phi Science I build health
+        products, including Meddit, a clinical decision-support tool. I founded The Agent Lab, an AI
         builders community in Amman.
 
     Evaluation and research tooling:
@@ -91,13 +92,6 @@ cv:
           - Generates type-safe clients from OpenAPI for TypeScript, Dart and
             Python
 
-      - name: January
-        date: "2023"
-        summary: Low-code backend platform
-        highlights:
-          - A declarative DSL with its own parser and code generator that emits
-            a deployable TypeScript backend project
-
     Writing:
       - bullet: "[Harness-led Fine-tuning](https://ezz.sh/posts/harness-led-fine-tuning) (Nov 2026)"
       - bullet: "[Agent vs Harness: What's the Difference?](https://ezz.sh/posts/agent_vs_harness) (Jan 2026)"
@@ -122,7 +116,15 @@ cv:
         start_date: 2024-05
         end_date: present
         location: Amman, Jordan
-        summary: AI and deep-tech education across the Arab region
+        summary: AI and deep-tech education across the Arab region; I build its
+          health products
+        highlights:
+          - "[Meddit](https://www.meddit.ai): clinical decision support for US
+            clinicians, grounded in RxNorm and FDA drug labels (2026 – present)"
+          - A telehealth platform in Saudi Arabia with patient, doctor,
+            coordinator and home-care apps (2025)
+          - A marketplace for field medical services in Saudi Arabia with
+            customer, provider and admin apps (2025)
 
       - company: Limerence
         position: Senior Software Engineer
