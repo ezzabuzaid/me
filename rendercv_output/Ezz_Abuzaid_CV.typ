@@ -5,13 +5,13 @@
 #show: rendercv.with(
   name: "Ezz Abuzaid",
   footer: context { [#emph[Ezz Abuzaid -- #str(here().page())\/#str(counter(page).final().first())]] },
-  top-note: [ #emph[Last updated in Dec 2025] ],
+  top-note: [ #emph[Last updated in Dec 2026] ],
   locale-catalog-language: "en",
-  page-size: "us-letter",
-  page-top-margin: 0.7in,
-  page-bottom-margin: 0.7in,
-  page-left-margin: 0.7in,
-  page-right-margin: 0.7in,
+  page-size: "a4",
+  page-top-margin: 0.55in,
+  page-bottom-margin: 0.55in,
+  page-left-margin: 0.6in,
+  page-right-margin: 0.6in,
   page-show-footer: true,
   page-show-top-note: true,
   colors-body: rgb(0, 0, 0),
@@ -57,8 +57,8 @@
   header-connections-space-between-connections: 0.5cm,
   section-titles-type: "with_full_line",
   section-titles-line-thickness: 0.5pt,
-  section-titles-space-above: 0.5cm,
-  section-titles-space-below: 0.3cm,
+  section-titles-space-above: 0.35cm,
+  section-titles-space-below: 0.2cm,
   sections-allow-page-break: true,
   sections-space-between-text-based-entries: 0.3em,
   sections-space-between-regular-entries: 1.2em,
@@ -76,21 +76,21 @@
   entries-highlights-space-between-items: 0.12cm,
   entries-highlights-space-between-bullet-and-text: 0.5em,
   date: datetime(
-    year: 2025,
+    year: 2026,
     month: 12,
-    day: 30,
+    day: 21,
   ),
 )
 
 
 = Ezz Abuzaid
 
-  #headline([Software Engineer])
+  #headline([Software Engineer — AI agents and evaluation])
 
 #connections(
   [#connection-with-icon("location-dot")[Amman, Jordan]],
   [#link("mailto:ezzabuzaid@gmail.com", icon: false, if-underline: false, if-color: false)[#connection-with-icon("envelope")[ezzabuzaid\@gmail.com]]],
-  [#link("tel:+962-7-9280-7794", icon: false, if-underline: false, if-color: false)[#connection-with-icon("phone")[07 9280 7794]]],
+  [#link("tel:+962-7-9280-7794", icon: false, if-underline: false, if-color: false)[#connection-with-icon("phone")[+962 7 9280 7794]]],
   [#link("https://ezz.sh/", icon: false, if-underline: false, if-color: false)[#connection-with-icon("link")[ezz.sh]]],
   [#link("https://linkedin.com/in/ezzabuzaid", icon: false, if-underline: false, if-color: false)[#connection-with-icon("linkedin")[ezzabuzaid]]],
   [#link("https://github.com/ezzabuzaid", icon: false, if-underline: false, if-color: false)[#connection-with-icon("github")[ezzabuzaid]]],
@@ -99,13 +99,68 @@
 
 == Summary
 
-Self-taught builder with over 9 years shipping production software. Created multiple open-source frameworks from scratch including DeepAgents (agent orchestration), SDK-IT (SDK generation), and Serverize (container platform). Track record of rapidly turning ideas into working systems - from parsers and compilers to RAG pipelines and multi-agent architectures.
+Software engineer since 2016. I build agent harnesses and the tooling that measures them, in TypeScript and in the open. Recent work is evaluation-first. A retrieval-evaluation engine, MTEB's retrieval evaluation ported to TypeScript, and benchmarks of local models on consumer hardware. Earlier work is compilers. Parsers, code generators and TypeScript Compiler API tooling. I founded The Agent Lab, an AI builders community in Amman.
 
-== Projects
+== Evaluation and research tooling
 
 #regular-entry(
   [
-    #strong[#link("https://github.com/ezzabuzaid/deepagents")[DeepAgents]]
+    #strong[#link("https://github.com/ezzabuzaid/capricious")[capricious]]
+
+  ],
+  [
+    Dec 2026 – present
+
+  ],
+  main-column-second-row: [
+    #summary[Declarative evaluation of retrieval systems]
+
+    - Test collections, systems, LLM judges, evaluations and comparisons are declared as files; one command plans and runs the stages they need
+
+    - Writes TREC runs with per-query latency and cost, reproduces them from a lock, and fills unjudged documents with a rubric LLM judge (UMBRELA)
+
+  ],
+)
+
+#regular-entry(
+  [
+    #strong[#link("https://github.com/ezzabuzaid/mteb")[MTEB in TypeScript]]
+
+  ],
+  [
+    Dec 2026
+
+  ],
+  main-column-second-row: [
+    #summary[MTEB's retrieval and reranking evaluation, ported from Python]
+
+    - Scores each ranked list as trec\_eval does and compares runs, on `@zukhruf/evals`
+
+  ],
+)
+
+#regular-entry(
+  [
+    #strong[#link("https://github.com/ezzabuzaid/llm-fit-bench")[llm-fit-bench]]
+
+  ],
+  [
+    June 2026
+
+  ],
+  main-column-second-row: [
+    #summary[Measures which GGUF quantization of a model really runs on a given machine]
+
+    - Sweeps quantizations and settings through llama-bench and reports swap growth as the main metric, since raw tok\/s hides paging. A 12B model \"ran\" at 0.20 tok\/s while it thrashed swap
+
+  ],
+)
+
+== Agents and infrastructure
+
+#regular-entry(
+  [
+    #strong[#link("https://github.com/januarylabs/deepagents")[DeepAgents]]
 
   ],
   [
@@ -113,58 +168,52 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    #summary[TypeScript-native AI agent framework designed to be batteries-included]
+    #summary[TypeScript workspace for agent systems — 16 packages]
 
-    - Implements agent handoffs inspired by OpenAI Swarm for orchestrating multi-agent systems
+    - Context engine with token estimation, compaction strategies and structured system prompts
 
-    - Context engine for token estimation, compaction strategies, and structured system prompts
-
-    - Includes retrieval package with sqlite-vec for vector search and multi-source connectors (GitHub, RSS, files)
+    - Text2SQL agent with SQL parser validation, schema introspection and retry loops, plus evals, trajectory and retrieval (sqlite-vec) packages
 
   ],
 )
 
 #regular-entry(
   [
-    #strong[Proposal Generator Agent]
+    #strong[#link("https://github.com/ezzabuzaid/context-compiler")[Context Compiler] and #link("https://github.com/ezzabuzaid/elt")[elt]]
 
   ],
   [
-    Jan 2024
+    Sept 2026 – present
 
   ],
   main-column-second-row: [
-    #summary[Agentic workflow for business proposal drafting]
+    #summary[Personal-data warehouse for agents]
 
-    - Human-in-the-loop design where users select context, AI drafts, users comment, AI refines
+    - A CLI that imports a Mac's apps (Mail, Messages, Notes, Calendar, Safari, WhatsApp, Slack, Teams and more) into one Postgres database and keeps it current, so an agent can query it read-only
 
-    - Multi-turn agent with iterative feedback loops
-
-    - Harvests user-provided files to learn tone, design, and style
+    - `elt`: the incremental ELT library under it, with SQLite and Postgres destinations and checkpoints per copy
 
   ],
 )
 
 #regular-entry(
   [
-    #strong[#link("https://limerence.sh/")[Text2SQL Agent]]
+    #strong[#link("https://github.com/januarylabs/zukhruf")[zukhruf]]
 
   ],
   [
-    Oct 2025
+    Oct 2026 – present
 
   ],
   main-column-second-row: [
-    #summary[AI agent that converts natural language queries to SQL]
+    #summary[Small Node.js libraries, 52 packages]
 
-    - Converts natural language to valid SQLite queries with parser validation
-
-    - Supports drawing various charts from query results
-
-    - Creates domain-specific agents through table\/view filtering
+    - Includes a mutex with interchangeable lock stores and fencing tokens, evaluation metrics and statistics, and SQLite queues, snapshots and change feeds
 
   ],
 )
+
+== Compilers and code generation
 
 #regular-entry(
   [
@@ -176,34 +225,57 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    #summary[Developer tool for SDK generation and OpenAPI automation]
+    #summary[Two-way compiler between TypeScript and OpenAPI]
 
-    - Generates type-safe SDKs from OpenAPI specs and OpenAPI specs from TypeScript code
+    - Derives OpenAPI specs from TypeScript code with the TypeScript Compiler API
 
-    - First-party React Query integration for frontend data fetching
-
-    - Isomorphic design enables backend integration testing
+    - Generates type-safe clients from OpenAPI for TypeScript, Dart and Python
 
   ],
 )
 
 #regular-entry(
   [
-    #strong[#link("https://github.com/ezzabuzaid/serverize")[Serverize]]
+    #strong[January]
 
   ],
   [
-    Jan 2024 – present
+    Jan 2023
 
   ],
   main-column-second-row: [
-    #summary[Self-hosted container platform for development deployments]
+    #summary[Low-code backend platform]
 
-    - Auto-generates Dockerfiles by analyzing codebase configuration
+    - A declarative DSL with its own parser and code generator that emits a deployable TypeScript backend project
 
-    - Supports 7+ frameworks including Next.js, Nuxt, Astro, and FastAPI
+  ],
+)
 
-    - Secure secrets management with encrypted environment variables
+== Writing
+
+- #link("https://ezz.sh/posts/harness-led-fine-tuning")[Harness-led Fine-tuning] (Nov 2026)
+
+- #link("https://ezz.sh/posts/agent_vs_harness")[Agent vs Harness: What's the Difference?] (Jan 2026)
+
+- #link("https://ezz.sh/posts/text-2-sql")[Build a Text-to-SQL Agent with LLMs] (Nov 2025)
+
+- #link("https://ezz.sh/posts/backtranslation")[Backtranslation for Data Augmentation in NLP] (Jan 2025)
+
+- #link("https://ezz.sh/posts/gentle-introduction-to-typescript-compiler-api")[TypeScript Compiler API: A Practical Guide] (Nov 2023)
+
+== Community
+
+#regular-entry(
+  [
+    #strong[Founder], #link("https://theagentlab.dev")[The Agent Lab] -- Amman, Jordan
+
+  ],
+  [
+    Oct 2025 – present
+
+  ],
+  main-column-second-row: [
+    - AI builders community with about 370 members; 23 in-person events to date, including technical talks, a hackathon, build days and demo nights
 
   ],
 )
@@ -220,7 +292,7 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    #summary[Transforming AI and deep-tech education across the Arab region; precision-education platform for young researchers]
+    #summary[AI and deep-tech education across the Arab region]
 
   ],
 )
@@ -235,21 +307,13 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    #summary[Natural-language interface to databases — connects to Postgres, MySQL, and BigQuery and have business questions answered in plain language with the SQL behind every answer]
+    #summary[Natural-language interface to Postgres, MySQL and BigQuery]
 
-    - Utilized TypeScript Compiler API to accelerate Angular upgrades via automatic migrations
+    - Built the Text2SQL harness behind the chatbot. SQL parser validation, schema introspection, retry loops, multi-turn memory, streaming with context compaction, and tool calling
 
-    - Implemented and engineered the UX of Limerence AI chatbot
+    - Built a domain-knowledge layer (terms, hints, guardrails, examples, workflows) that makes one specialized agent per domain
 
-    - Restructured monolithic monorepo into domain-based architecture for team scalability
-
-    - Drove technical improvements through written proposals and RFC process
-
-    - Collaborated with QA, product managers, and designers to deliver features and resolve cross-functional issues
-
-    - Designed and built a Text2SQL harness; SQL parser validation, schema introspection, retry loops, multi-turn conversational memory, streaming with token estimation and context compaction, and tool-calling orchestration — powering the chatbot end-to-end
-
-    - Built a domain-knowledge injection layer (terms, hints, guardrails, examples, workflows) to create specialized agents per domain and use case
+    - Wrote codemods with the TypeScript Compiler API that automated Angular upgrades
 
   ],
 )
@@ -264,19 +328,9 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    #summary[International CFD Forex broker]
+    #summary[International CFD broker]
 
-    - Built Front-End CRM from scratch using Angular.
-
-    - Contributed to converting monolithic .NetCore project to microservices using Node.js and .Net 5 with gRPC
-
-    - Utilized Node.js to send RabbitMQ messages to browser via SSE
-
-    - Handled stock data streams using reactive programming (RxJS and Rx.NET)
-
-    - Established CI pipelines in Azure DevOps for Angular, Node.js, .NetCore, and Flutter
-
-    - Wrote automated tests in JavaScript and C\# for product quality and stability
+    - Built the front-end CRM from scratch in Angular. Helped split a .NET Core monolith into Node.js and .NET 5 services over gRPC, and streamed market data with RxJS and Rx.NET
 
   ],
 )
@@ -291,31 +345,19 @@ Self-taught builder with over 9 years shipping production software. Created mult
 
   ],
   main-column-second-row: [
-    - Built food delivery application from scratch using Node.js, TypeScript, and Angular
-
-    - Integrated Firebase Realtime-Database for live driver location tracking
-
-    - Built PWA features including Add To Home Screen, Push Notifications, and Offline mode
-
-    - Implemented policy-based caching in browser to increase data retrieval speed
+    #summary[Built a food-delivery app from scratch in Node.js, TypeScript and Angular]
 
   ],
 )
 
-== Languages
-
-#strong[Arabic:] Native
-
-#strong[English:] Full Professional Proficiency
-
 == Skills
 
-#strong[AI\/ML:] LLM Applications, RAG Systems, Agent Architectures, OpenAI API, Vercel AI SDK
+#strong[AI:] Agent harnesses, context engineering, retrieval and retrieval evaluation (TREC, LLM judges), local inference (llama.cpp)
 
-#strong[Languages:] TypeScript, C\# and Dart.
+#strong[Compilers:] Parsers, code generation, TypeScript Compiler API, ESLint rules
 
-#strong[Backend:] Node.js, .NetCore, gRPC, Prisma, PostgreSQL.
+#strong[Languages:] TypeScript, SQL, C\#
 
-#strong[Frontend:] React, Angular, RxJS, PWA, SSR.
+#strong[Systems:] Node.js, PostgreSQL, SQLite, Docker, Nix
 
-#strong[Infrastructure:] Docker, GCP, Azure DevOps, CI\/CD, Firebase.
+#strong[Spoken:] Arabic (native), English (full professional)
