@@ -16,7 +16,7 @@ In 2017 I created an ESLint rule that would catch direction-dependent icons and 
 
 It was perhaps one of my first "unlocks". The first thing that sparked in my mind was "does that mean I don't have to write silly documents for those quirks?"
 
-It grew from there. Static analysis, AST and string manipulation became a huge part of my career, and I'd credit them for most of the "impressed" looks on people's faces. I used every possible route to make the code tell about itself. I called it "bespoke code for live documentation".
+It grew from there. Static analysis, AST and string manipulation became a huge part of my career, and I'd credit them for most of the "impressed" looks on people's faces. I used every possible route to make the code tell about itself. I call it "bespoke code for live documentation".
 
 > Not until recently did I learn there is a term for enforcing a policy through code instead of writing it as a plain language rule: "policy as code".
 
