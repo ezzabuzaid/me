@@ -14,7 +14,7 @@ Have you ever experienced slow loading or lag on a webpage while trying to load 
 
 Scroll down for the [result](#example), Or [see the complete code](https://gist.github.com/ezzabuzaid/b5f1f494200698845a5a76a315ad502d)
 
-Using Angular? [Here's a detailed implementation](/posts/implementing-infinity-scroll-in-angular)
+Using Angular? [Here's a detailed implementation](/posts/angular-infinity-scroll)
 
 ## Problem
 
@@ -658,4 +658,4 @@ Stay tuned for an upcoming post on **Virtual Scroll**. Subscribe to the newslett
 - [Infinite Scroll & Accessibility! Is It Any Good?
   ](https://www.digitala11y.com/infinite-scroll-accessibility-is-it-any-good/)
 - [RxJS Operators](https://rxjs.dev/guide/operators)
-- [Angular Implementation](/posts/implementing-infinity-scroll-in-angular)
+- [Angular Implementation](/posts/angular-infinity-scroll)
