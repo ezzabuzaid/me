@@ -1,17 +1,14 @@
-
-import { visit } from 'unist-util-visit';
-
-
+import { visit } from "unist-util-visit";
 
 export function remarkCustomCallouts() {
   return (tree) => {
-    visit(tree, 'blockquote', (node) => {
+    visit(tree, "blockquote", (node) => {
       if (!node.children || !node.children.length) return;
 
       const firstChild = node.children[0];
       if (
-        firstChild.type === 'paragraph' &&
-        firstChild.children[0].type === 'text'
+        firstChild.type === "paragraph" &&
+        firstChild.children[0].type === "text"
       ) {
         const text = firstChild.children[0].value.trim();
 
@@ -21,20 +18,20 @@ export function remarkCustomCallouts() {
           const type = match[1].toLowerCase();
 
           firstChild.children[0].value = firstChild.children[0].value
-            .replace(`[!${match[1]}]`, '')
-            .trim();
+            .replace(`[!${match[1]}]`, "")
+            .trimStart();
 
           const titleNode = {
-            type: 'element',
-            tagName: 'h5',
+            type: "element",
+            tagName: "h5",
             children: [
               {
-                type: 'text',
+                type: "text",
                 value: match[1].charAt(0) + match[1].slice(1).toLowerCase(),
               },
             ],
             data: {
-              hName: 'h5',
+              hName: "h5",
             },
           };
 
@@ -53,11 +50,11 @@ export function remarkCustomCallouts() {
 
 function div(props) {
   return {
-    type: 'element',
-    tagName: 'div',
+    type: "element",
+    tagName: "div",
     children: props.children,
     data: {
-      hName: 'div',
+      hName: "div",
       hProperties: {
         className: props.className,
       },
