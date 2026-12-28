@@ -1,5 +1,5 @@
 ---
-title: "Building Trust with Coding Agents"
+title: "Refuse, Forgive, Tolerate, Repair"
 description: "How I hold coding agents to my rules by writing the rules as code."
 publishedAt: "2026-12-28T00:00:00.00Z"
 featured: 1
@@ -59,6 +59,9 @@ The agent gets its rows.
 
 The shell is the same story. Agents write bash even when the shell is zsh, so I gave them bash.
 
+> [!NOTE]
+> Tolerate has consequences. It [conceals the problem](https://www.rfc-editor.org/rfc/rfc9413.html#section-4.2), which makes it harder to fix later.
+
 ### Repair
 
 `eslint --fix` is the one most people know. When you tolerate, what the agent wrote stays as it is. When you repair, the file changes.
@@ -66,3 +69,5 @@ The shell is the same story. Agents write bash even when the shell is zsh, so I 
 ## Back to the question
 
 How can I be accountable for the code the agent produces? By writing the policy as code first. Instruction is the last resort, for what the code cannot enforce.
+
+That covers the rules I thought of. The rest is still on me.
