@@ -1,6 +1,7 @@
 ---
 import Head from "~/components/Head.astro";
 import Document from "~/layouts/Document.astro";
+import "~/styles/directory.css";
 
 const helpfulLinks = [
   { href: "/", title: "Directory", description: "Browse every entry" },
@@ -22,41 +23,33 @@ const helpfulLinks = [
 
 <Document>
   <main class="flex-1">
-    <article class="mx-auto max-w-letter px-5 py-12">
-      <div class="font-sans text-[11px] uppercase tracking-[0.2em] text-faint">
-        An error · 404
-      </div>
-      <h1
-        class="mt-5 font-display text-4xl font-medium leading-tight tracking-tight text-ink sm:text-5xl"
-      >
-        Page not found
-      </h1>
-      <p class="mt-4 text-[15px] leading-relaxed text-muted">
-        This entry doesn't exist in the directory. Try one of these instead.
-      </p>
+    <article class="collection-page">
+      <header class="collection-header">
+        <p class="collection-kicker">An error · 404</p>
+        <h1 class="collection-title">Page not found</h1>
+        <p class="collection-description">
+          This entry doesn't exist in the directory. Try one of these instead.
+        </p>
+      </header>
 
-      <section class="mt-10">
-        <h2 class="font-sans text-xs uppercase tracking-[0.15em] text-faint">
-          Helpful links
-        </h2>
-        <div class="mt-3 divide-y divide-line border-y border-line">
+      <section>
+        <h2 class="collection-kicker">Helpful links</h2>
+        <div class="divide-y divide-line border-y border-line">
           {
             helpfulLinks.map((link) => (
               <a
                 href={link.href}
-                class="group flex items-center gap-4 px-4 py-3 transition-colors hover:bg-paper-hover"
+                class="group flex items-center gap-4 py-3 font-sans text-[12px]/[16px] font-[420] tracking-[-0.02em] text-muted"
               >
                 <span class="flex min-w-0 flex-1 flex-col">
-                  <span class="font-display text-[16px] font-medium leading-snug tracking-tight text-ink decoration-line underline-offset-4 group-hover:underline">
+                  <span class="text-[15px]/[20px] tracking-[-0.02em] text-ink underline-offset-[3px] group-hover:underline">
                     {link.title}
                   </span>
-                  <span class="mt-0.5 font-sans text-[11px] text-faint">
-                    {link.description}
-                  </span>
+                  <span class="mt-0.5">{link.description}</span>
                 </span>
                 <span
                   aria-hidden="true"
-                  class="shrink-0 font-sans text-[11px] text-faint transition-colors group-hover:text-ink"
+                  class="shrink-0 transition-colors group-hover:text-ink"
                 >
                   →
                 </span>
@@ -67,12 +60,7 @@ const helpfulLinks = [
       </section>
 
       <div class="mt-12 border-t border-line pt-6">
-        <a
-          class="font-sans text-sm text-muted underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-          href="/"
-        >
-          ← Back to the directory
-        </a>
+        <a class="collection-back" href="/"> ← Back to the directory </a>
       </div>
     </article>
   </main>

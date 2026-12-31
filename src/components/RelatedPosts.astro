@@ -1,37 +1,86 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import PostRow from "~/components/PostRow.astro";
-
 export interface Props {
-	posts: CollectionEntry<"posts">[];
-	title?: string;
-	class?: string;
+  posts: CollectionEntry<"posts">[];
 }
 
-const { posts, title = "Related entries", class: className } = Astro.props;
-
-if (posts.length === 0) {
-	return null;
-}
+const { posts } = Astro.props;
 ---
 
-<section class:list={["mt-10", className]}>
-	<h2 class="font-sans text-xs uppercase tracking-[0.15em] text-faint">
-		{title}
-	</h2>
+<section aria-labelledby="related-entries">
+  <div class="heading">
+    <div class="dotted-rule"></div>
+    <h2 id="related-entries">Related entries</h2>
+    <div class="dotted-rule"></div>
+  </div>
 
-	<div class="mt-3 divide-y divide-line border-y border-line">
-		{
-			posts.map((post) => (
-				<PostRow
-					href={`/posts/${post.slug}`}
-					title={post.data.title}
-					year={post.data.publishedAt.getFullYear()}
-					kicker={post.data.tags?.[0]}
-					description={post.data.description}
-				/>
-			))
-		}
-	</div>
+  <ul>
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.slug}`}>
+            <span class="title">{post.data.title}</span>
+            <span class="tabular">{post.data.publishedAt.getFullYear()}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </section>
+
+<style>
+  section {
+    margin-top: 80px;
+  }
+
+  .heading {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    max-width: 960px;
+    margin: 0 auto 40px;
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+  }
+
+  ul {
+    display: grid;
+    gap: 12px;
+    max-width: 644px;
+    margin-inline: auto;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 420;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1fr 40px;
+    gap: 24px;
+  }
+
+  a:hover .title {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 600px) {
+    section {
+      margin-top: 160px;
+    }
+  }
+
+  @media (min-width: 840px) {
+    .heading {
+      gap: 24px;
+    }
+  }
+</style>

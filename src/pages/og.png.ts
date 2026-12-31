@@ -11,7 +11,7 @@ export const GET: APIRoute = async (context) => {
 	const width = params.width ? Number.parseInt(params.width) : 1200;
 	const height = params.height ? Number.parseInt(params.height) : 630;
 
-	return await ImageResponse(OGHome({ context }), {
+	return await ImageResponse(OGHome(), {
 		width,
 		height,
 	});

@@ -14,7 +14,6 @@ const projects = await getCollection("projects").then((projects) =>
     ><span aria-hidden="true">›_</span> Ezz Abuzaid</a
   >
   <div class="footer-contact">
-    <div class="footer-pattern" aria-hidden="true"></div>
     <a href={email?.url ?? "/projects"} class="footer-cta"
       >{email ? "Say hello" : "Explore projects"}
       <span aria-hidden="true">↗</span></a
@@ -34,7 +33,6 @@ const projects = await getCollection("projects").then((projects) =>
         }
       </ul>
     </nav>
-    <div class="footer-pattern" aria-hidden="true"></div>
   </div>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} Ezz Abuzaid</span>

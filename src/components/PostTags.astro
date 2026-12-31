@@ -2,31 +2,48 @@
 import { generateTagSlug } from "~/utils/seo";
 
 export interface Props {
-	tags: string[];
-	class?: string;
+  tags: string[];
 }
 
-const { tags, class: className } = Astro.props;
-
-if (!tags || tags.length === 0) {
-	return null;
-}
-
-const tagsWithSlugs = tags.map((tag) => ({
-	name: tag,
-	slug: generateTagSlug(tag),
+const tags = Astro.props.tags.map((name) => ({
+  name,
+  slug: generateTagSlug(name),
 }));
 ---
 
-<div class:list={["flex flex-wrap gap-2", className]}>
-	{
-		tagsWithSlugs.map(({ name, slug }) => (
-			<a
-				href={`/tags/${slug}`}
-				class="rounded border border-line px-2 py-0.5 font-sans text-[11px] text-muted transition-colors hover:border-faint hover:text-ink"
-			>
-				#{name}
-			</a>
-		))
-	}
-</div>
+<ul>
+  {
+    tags.map(({ name, slug }) => (
+      <li>
+        <a href={`/tags/${slug}`}>#{name}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 80px;
+  }
+
+  a {
+    display: block;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 420;
+    line-height: 16px;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+</style>

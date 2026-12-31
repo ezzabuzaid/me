@@ -35,5 +35,5 @@ type Post = CollectionEntry<'posts'>;
 export const GET: APIRoute<Post, Pick<Post, 'slug'>> = async (context) => {
 	const post = (await getEntry('posts', context.params.slug)) as Post;
 
-	return await ImageResponse(OGPost({ context, post }));
+	return await ImageResponse(OGPost({ post }));
 };

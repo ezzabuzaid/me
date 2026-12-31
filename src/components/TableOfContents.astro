@@ -1,47 +1,113 @@
 ---
-export interface Heading {
-	depth: number;
-	slug: string;
-	text: string;
-}
+import type { Outline } from "~/utils/outline";
 
 export interface Props {
-	headings: Heading[];
+  outline: Outline;
 }
 
-const { headings } = Astro.props;
-
-// Only show h2 and h3 headings, and only if there are 3+ headings
-const filteredHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
-const shouldShow = filteredHeadings.length >= 3;
+const { outline } = Astro.props;
 ---
 
-{
-	shouldShow && (
-		<nav
-			class="mt-10 rounded-md border border-line bg-paper p-5 paper-shadow"
-			aria-label="Table of contents"
-		>
-			<h2 class="font-sans text-[11px] uppercase tracking-[0.15em] text-faint">
-				Contents
-			</h2>
-			<ul class="mt-3 space-y-2 font-sans text-[13px]">
-				{filteredHeadings.map((heading, index) => (
-					<li class={heading.depth === 3 ? "ml-4" : ""}>
-						<a
-							href={`#${heading.slug}`}
-							class="group flex items-baseline gap-2 text-muted transition-colors hover:text-ink"
-						>
-							<span class="tabular text-[11px] text-faint">
-								{String(index + 1).padStart(2, "0")}
-							</span>
-							<span class="underline-offset-4 group-hover:underline group-hover:decoration-line">
-								{heading.text}
-							</span>
-						</a>
-					</li>
-				))}
-			</ul>
-		</nav>
-	)
-}
+<nav class={outline.kind} aria-labelledby="contents-title" data-contents>
+  <h2 id="contents-title" class="sr-only">Table of contents</h2>
+  {
+    outline.kind === "parts" ? (
+      <ol class="columns">
+        {outline.parts.map((part) => (
+          <li class="part">
+            <a class="part-title" href={`#${part.slug}`}>
+              {part.number}. {part.title}
+            </a>
+            {part.sections.length > 0 && (
+              <ol class="rows">
+                {part.sections.map((section) => (
+                  <li>
+                    <a class="row" href={`#${section.slug}`}>
+                      <span class="title">{section.title}</span>
+                      <span class="tabular">{section.number}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <ol class="rows">
+        {outline.entries.map((entry) => (
+          <li>
+            <a class="row" href={`#${entry.slug}`}>
+              <span class="title">{entry.title}</span>
+              <span class="tabular">{entry.number}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</nav>
+
+<style>
+  nav {
+    position: relative;
+    margin-inline: auto;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .parts {
+    max-width: 960px;
+  }
+
+  .flat {
+    max-width: 644px;
+    border-top: 1px solid var(--line);
+  }
+
+  .part {
+    break-inside: avoid;
+  }
+
+  .part:not(:last-child) {
+    margin-bottom: 40px;
+  }
+
+  .part-title {
+    display: block;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .rows {
+    display: grid;
+    gap: 12px;
+    padding-top: 24px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 420;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 24px;
+  }
+
+  .part-title:hover,
+  .row:hover .title {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 840px) {
+    .columns {
+      columns: 2;
+      column-gap: 160px;
+    }
+  }
+</style>

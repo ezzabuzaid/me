@@ -1,0 +1,357 @@
+---
+import { ChevronLeft, ChevronRight, Menu } from "lucide-preact";
+
+import type { Outline } from "~/utils/outline";
+
+export interface Props {
+  outline: Outline;
+}
+
+const { outline } = Astro.props;
+---
+
+<div class="bar" data-reading-bar>
+  <button
+    type="button"
+    class="arrow"
+    aria-label="Previous section"
+    data-step="-1"
+  >
+    <ChevronLeft size={16} aria-hidden="true" />
+  </button>
+  <button
+    type="button"
+    class="current"
+    popovertarget="reading-panel"
+    data-reading-current
+  >
+    <Menu size={12} aria-hidden="true" />
+    <span class="label" data-reading-label></span>
+  </button>
+  <button type="button" class="arrow" aria-label="Next section" data-step="1">
+    <ChevronRight size={16} aria-hidden="true" />
+  </button>
+</div>
+
+<nav
+  id="reading-panel"
+  class="panel"
+  popover="auto"
+  aria-label="Jump to section"
+>
+  <div class="scroller" data-reading-scroller>
+    {
+      outline.kind === "parts" ? (
+        <ol class="rows parts">
+          {outline.parts.map((part) => (
+            <li class="part">
+              <a
+                class="part-title"
+                href={`#${part.slug}`}
+                data-label={`${part.number}. ${part.title}`}
+              >
+                <span class="title">{part.title}</span>
+              </a>
+              {part.sections.length > 0 && (
+                <ol class="sections">
+                  {part.sections.map((section) => (
+                    <li>
+                      <a
+                        href={`#${section.slug}`}
+                        data-label={`${section.number} ${section.title}`}
+                      >
+                        <span class="tabular">{section.number}</span>
+                        <span class="title">{section.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <ol class="rows">
+          {outline.entries.map((entry) => (
+            <li>
+              <a
+                href={`#${entry.slug}`}
+                data-label={`${entry.number} ${entry.title}`}
+              >
+                <span class="tabular">{entry.number}</span>
+                <span class="title">{entry.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</nav>
+
+<style>
+  .bar,
+  .panel {
+    position: fixed;
+    border: 1px solid color-mix(in srgb, var(--ink) 5%, transparent);
+    --surface: var(--canvas);
+    background: var(--surface);
+    box-shadow: 0 14px 28px -6px rgb(0 0 0 / 0.25);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 420;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  :global([data-theme="dark"]) :is(.bar, .panel) {
+    --surface: var(--paper);
+    border-color: var(--line);
+  }
+
+  .bar {
+    inset: auto 0 calc(24px + env(safe-area-inset-bottom));
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    width: min(380px, 100% - 48px);
+    height: 44px;
+    margin-inline: auto;
+    border-radius: 200px;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      visibility 0.2s;
+  }
+
+  .bar[data-visible] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .bar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 200px;
+  }
+
+  .bar button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .arrow {
+    color: var(--muted);
+  }
+
+  .arrow[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .current {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .current :global(svg) {
+    flex: none;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: min(648px, 80dvh);
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 62px;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+    pointer-events: none;
+  }
+
+  .scroller {
+    position: relative;
+    height: 100%;
+    padding: 31px 24px 62px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* One number column for the whole list: 24px, or wider when a number such as
+	   "2.10" needs it. */
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(24px, max-content) minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .rows li,
+  .rows a,
+  .sections {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    row-gap: 4px;
+  }
+
+  .parts {
+    row-gap: 16px;
+  }
+
+  .rows a {
+    color: var(--muted);
+  }
+
+  .rows a.part-title,
+  .rows a[aria-current] {
+    color: var(--ink);
+  }
+
+  .rows a:hover .title {
+    text-decoration: underline;
+  }
+
+  .title {
+    grid-column: 2;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 840px) {
+    .bar {
+      height: 40px;
+    }
+
+    .panel {
+      bottom: 24px;
+      width: 380px;
+      height: min(380px, 100dvh - 48px);
+      border-radius: 20px;
+    }
+
+    .scroller {
+      padding-inline: 40px;
+    }
+  }
+</style>
+
+<script>
+  import { navigate } from "astro:transitions/client";
+
+  function startReadingBar() {
+    const bar = document.querySelector<HTMLElement>("[data-reading-bar]");
+    if (!bar) return;
+
+    const find = (selector: string): HTMLElement => {
+      const element = document.querySelector<HTMLElement>(selector);
+      if (!element) throw new Error(`Reading bar: ${selector} is missing`);
+      return element;
+    };
+    const contents = find("[data-contents]");
+    const end = find("[data-reading-end]");
+    const label = find("[data-reading-label]");
+    const panel = find("#reading-panel");
+    const scroller = find("[data-reading-scroller]");
+    const arrows = [
+      ...bar.querySelectorAll<HTMLButtonElement>("[data-step]"),
+    ].map((button) => ({ button, step: Number(button.dataset.step) }));
+    const stops = [...panel.querySelectorAll("a")].map((link) => ({
+      link,
+      heading: find(`#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`),
+      label: link.dataset.label ?? "",
+    }));
+
+    const page = new AbortController();
+    const { signal } = page;
+    let current = -1;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      bar.toggleAttribute(
+        "data-visible",
+        contents.getBoundingClientRect().bottom < 0 &&
+          end.getBoundingClientRect().top > window.innerHeight,
+      );
+
+      const line = window.innerHeight * 0.4;
+      const next = Math.max(
+        0,
+        stops.findLastIndex(
+          ({ heading }) => heading.getBoundingClientRect().top < line,
+        ),
+      );
+      if (next === current) return;
+      stops[current]?.link.removeAttribute("aria-current");
+      stops[next]?.link.setAttribute("aria-current", "location");
+      label.textContent = stops[next]?.label ?? "";
+      for (const { button, step } of arrows) {
+        button.setAttribute("aria-disabled", String(!stops[next + step]));
+      }
+      current = next;
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { signal });
+
+    for (const { button, step } of arrows) {
+      button.addEventListener(
+        "click",
+        () => {
+          const stop = stops[current + step];
+          if (stop) navigate(stop.link.hash);
+        },
+        { signal },
+      );
+    }
+    for (const { link } of stops) {
+      link.addEventListener("click", () => panel.hidePopover(), { signal });
+    }
+    panel.addEventListener(
+      "toggle",
+      (event) => {
+        const row = stops[current]?.link;
+        if (event.newState !== "open" || !row) return;
+        const offset =
+          row.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top;
+        scroller.scrollTop += offset - scroller.clientHeight / 2;
+      },
+      { signal },
+    );
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        cancelAnimationFrame(frame);
+        page.abort();
+      },
+      { signal },
+    );
+
+    update();
+  }
+
+  document.addEventListener("astro:page-load", startReadingBar);
+</script>

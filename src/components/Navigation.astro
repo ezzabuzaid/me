@@ -1,6 +1,8 @@
 ---
 import { Menu, Moon, Search, Sun } from "lucide-preact";
 const path = Astro.url.pathname;
+const currentWithin = (section: string) =>
+  path.startsWith(section) ? "page" : undefined;
 ---
 
 <header class="site-header">
@@ -13,14 +15,12 @@ const path = Astro.url.pathname;
     <a
       class="header-text-link"
       href="/projects"
-      aria-current={path.startsWith("/projects") ? "page" : undefined}
-      >Projects</a
+      aria-current={currentWithin("/projects")}>Projects</a
     >
     <a
       class="header-text-link"
       href="/internet"
-      aria-current={path.startsWith("/internet") ? "page" : undefined}
-      >Internet</a
+      aria-current={currentWithin("/internet")}>Internet</a
     >
     <a class="header-icon" href="/#article-search" aria-label="Search articles"
       ><Search size={20} strokeWidth={1.5} aria-hidden="true" /></a
@@ -33,7 +33,7 @@ const path = Astro.url.pathname;
       aria-pressed="false"
       title="Toggle color theme"
     >
-      <Sun class="dark:hidden" size={21} strokeWidth={1.5} aria-hidden="true" />
+      <Sun class="dark:hidden" size={20} strokeWidth={1.5} aria-hidden="true" />
       <Moon
         class="hidden dark:inline"
         size={20}
@@ -47,14 +47,10 @@ const path = Astro.url.pathname;
       </summary>
       <div class="mobile-navigation-links">
         <a href="/" aria-current={path === "/" ? "page" : undefined}>Writing</a>
-        <a
-          href="/projects"
-          aria-current={path.startsWith("/projects") ? "page" : undefined}
+        <a href="/projects" aria-current={currentWithin("/projects")}
           >Projects</a
         >
-        <a
-          href="/internet"
-          aria-current={path.startsWith("/internet") ? "page" : undefined}
+        <a href="/internet" aria-current={currentWithin("/internet")}
           >Internet</a
         >
         <a href="/rss.xml">RSS feed ↗</a>

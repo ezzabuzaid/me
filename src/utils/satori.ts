@@ -20,33 +20,21 @@ interface FontOptions {
 	lang?: string;
 }
 
-// Note: Satori supports TTF/OTF/WOFF but not WOFF2, and the variable
-// `@fontsource-variable/fraunces` package used on the site ships WOFF2 only,
-// so static WOFF copies live here for build-time OG rendering.
+// Satori reads TTF/OTF/WOFF but not WOFF2, and the variable font packages the
+// site uses ship WOFF2 only, so static WOFF copies of Besley and Inter (both
+// SIL OFL 1.1) live here for build-time rendering.
 const FONTS = [
 	{
-		name: 'IBM Plex Sans',
+		name: 'Inter',
 		weight: 400,
 		style: 'normal',
-		path: './src/assets/fonts/PlexSans-Regular.woff',
+		path: './src/assets/fonts/Inter-Regular.woff',
 	},
 	{
-		name: 'IBM Plex Sans',
-		weight: 500,
-		style: 'normal',
-		path: './src/assets/fonts/PlexSans-Medium.woff',
-	},
-	{
-		name: 'Fraunces',
-		weight: 500,
-		style: 'normal',
-		path: './src/assets/fonts/Fraunces-Medium.woff',
-	},
-	{
-		name: 'Fraunces',
+		name: 'Besley',
 		weight: 400,
-		style: 'italic',
-		path: './src/assets/fonts/Fraunces-Italic.woff',
+		style: 'normal',
+		path: './src/assets/fonts/Besley-Regular.woff',
 	},
 ] as const;
 

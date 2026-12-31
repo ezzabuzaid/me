@@ -3,11 +3,13 @@ import { getCollection } from "astro:content";
 
 import Head from "~/components/Head.astro";
 import PostTags from "~/components/PostTags.astro";
+import ReadingBar from "~/components/ReadingBar.astro";
 import RelatedPosts from "~/components/RelatedPosts.astro";
 import TableOfContents from "~/components/TableOfContents.astro";
 import { SITE } from "~/config/seo";
 import Document from "~/layouts/Document.astro";
 import { calculateWordCount, filterPosts } from "~/utils/content";
+import { buildOutline, listedHeadings } from "~/utils/outline";
 import { findRelatedPosts } from "~/utils/seo";
 
 import "~/styles/markdown.css";
@@ -30,6 +32,10 @@ export type Props = CollectionEntry<"posts"> & {
 
 const { render: renderPost, data: post, body, slug, allPosts } = Astro.props;
 const { Content, headings } = await renderPost();
+
+const outline = buildOutline(headings);
+// A short post needs no contents list.
+const hasContents = listedHeadings(headings).length >= 3;
 
 const wordCount = calculateWordCount(body);
 
@@ -70,40 +76,36 @@ const headProps = {
 <Document>
   <main class="flex-1">
     <article class="post-page">
-      <h1 class="post-title">
-        {post.title}
-      </h1>
+      <header class="post-hero">
+        <h1 class="post-title">{post.title}</h1>
+        <p class="post-description">{post.description}</p>
+        {
+          post.canonicalUrl && (
+            <a
+              href={post.canonicalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="post-original"
+            >
+              Read the original ↗
+            </a>
+          )
+        }
+      </header>
 
-      {
-        post.canonicalUrl && (
-          <a
-            href={post.canonicalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center gap-2 rounded-md border border-ink px-4 py-2 font-sans text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
-          >
-            Read the original ↗
-          </a>
-        )
-      }
+      {hasContents && <TableOfContents outline={outline} />}
 
-      <p class="post-description">{post.description}</p>
+      <div class="dotted-rule post-divider"></div>
 
-      <TableOfContents headings={headings} />
-
-      <section class="prose mt-10 max-w-none">
+      <section class="prose" data-outline={outline.kind}>
         <Content />
       </section>
 
-      {
-        post.tags && post.tags.length > 0 && (
-          <div class="mt-8">
-            <PostTags tags={post.tags} />
-          </div>
-        )
-      }
-
-      {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
+      <div data-reading-end>
+        {post.tags && post.tags.length > 0 && <PostTags tags={post.tags} />}
+        {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
+      </div>
     </article>
   </main>
+  {hasContents && <ReadingBar outline={outline} />}
 </Document>
