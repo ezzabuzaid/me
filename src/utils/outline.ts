@@ -9,9 +9,8 @@ export interface OutlineEntry {
 }
 
 /**
- * Numbers the h2 and h3 headings in reading order. The counters in markdown.css
- * print the same numbers above the headings: an h3 with no h2 before it is a
- * chapter.
+ * Numbers the h2 and h3 headings in reading order for the contents list and the
+ * reading bar. An h3 with no h2 before it is a chapter, as in markdown.css.
  */
 export function buildOutline(headings: MarkdownHeading[]): OutlineEntry[] {
   let chapter = 0;

@@ -92,7 +92,6 @@
   line-height: 24px;
   color: var(--body);
   overflow-wrap: break-word;
-  counter-reset: chapter section;
 }
 
 .prose p {
@@ -226,8 +225,7 @@
 /* ============================================================================
    HEADINGS
    A chapter is an h2, or an h3 with no h2 before it. Every other h3 is a
-   section of the chapter above it. The counters give the same numbers as the
-   outline that utils/outline.ts builds for the contents list.
+   section of the chapter above it, as in utils/outline.ts.
    ============================================================================ */
 
 .prose :is(h2, h3, h4) {
@@ -243,29 +241,11 @@
   text-wrap: balance;
 }
 
-.prose :is(h2, h3)::before {
-  display: block;
-  margin-bottom: 12px;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 20px;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-/* Sections. The text after "/" is the spoken form: the number stays out of the
-   heading's accessible name. */
+/* Sections */
 .prose h3 {
   margin: 80px 0 40px;
   font-size: 26px;
   line-height: 32px;
-  counter-increment: section;
-}
-
-.prose h3::before {
-  content: counter(chapter) "." counter(section);
-  content: counter(chapter) "." counter(section) / "";
 }
 
 /* Chapters */
@@ -273,13 +253,6 @@
   margin: 80px 0;
   font-size: 42px;
   line-height: 48px;
-  counter-increment: chapter;
-  counter-set: section 0;
-}
-
-.prose :is(h2, h3:not(h2 ~ h3))::before {
-  content: counter(chapter);
-  content: counter(chapter) / "";
 }
 
 .prose h4 {
@@ -290,10 +263,12 @@
   letter-spacing: -0.02em;
 }
 
-.prose :is(h2, h3, h4) code {
+.prose :is(h2, h3, h4) code:not(pre > code) {
   padding: 0;
   background: none;
-  font-size: inherit;
+  /* "NODE_ENV=production" fits one line on a 360px phone. */
+  font-size: 0.72em;
+  letter-spacing: -0.034em;
 }
 
 /* The anchor link is an empty inline box, so it takes no room in the line; its
@@ -326,6 +301,9 @@
 @media (min-width: 600px) {
   .prose :is(h2, h3:not(h2 ~ h3)) {
     margin-block: 160px;
+  }
+  .prose :is(h2, h3, h4) code:not(pre > code) {
+    font-size: 0.85em;
   }
 }
 
