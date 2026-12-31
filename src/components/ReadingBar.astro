@@ -250,7 +250,11 @@ const { outline } = Astro.props;
           end.getBoundingClientRect().top > window.innerHeight,
       );
 
-      const line = window.innerHeight * 0.4;
+      // Where a jump puts a heading, so the bar names the section it went to.
+      const line =
+        Number.parseFloat(
+          getComputedStyle(document.documentElement).scrollPaddingTop,
+        ) + 2;
       const next = Math.max(
         0,
         stops.findLastIndex(
