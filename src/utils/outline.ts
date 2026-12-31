@@ -1,85 +1,33 @@
 import type { MarkdownHeading } from "astro";
 
 export interface OutlineEntry {
-  /** The number as printed: "II", "2.1" or "3". */
+  /** The number as printed: "2" for a chapter, "2.1" for a section. */
   number: string;
   slug: string;
   title: string;
-}
-
-export interface OutlinePart extends OutlineEntry {
-  sections: OutlineEntry[];
-}
-
-/** A post with h2 and h3 headings has parts; any other post is one flat list. */
-export type Outline =
-  | { kind: "parts"; parts: OutlinePart[] }
-  | { kind: "flat"; entries: OutlineEntry[] };
-
-const ROMAN_DIGITS = [
-  ["L", 50],
-  ["XL", 40],
-  ["X", 10],
-  ["IX", 9],
-  ["V", 5],
-  ["IV", 4],
-  ["I", 1],
-] as const;
-
-function toRoman(value: number): string {
-  let rest = value;
-  let roman = "";
-  for (const [digit, size] of ROMAN_DIGITS) {
-    while (rest >= size) {
-      roman += digit;
-      rest -= size;
-    }
-  }
-  return roman;
-}
-
-/** The headings the contents list shows. */
-export function listedHeadings(headings: MarkdownHeading[]): MarkdownHeading[] {
-  return headings.filter(({ depth }) => depth === 2 || depth === 3);
+  level: "chapter" | "section";
 }
 
 /**
- * Numbers the h2 and h3 headings. The counters in markdown.css print the same
- * numbers above the headings: an h3 before the first h2 is a part of its own.
+ * Numbers the h2 and h3 headings in reading order. The counters in markdown.css
+ * print the same numbers above the headings: an h3 with no h2 before it is a
+ * chapter.
  */
-export function buildOutline(all: MarkdownHeading[]): Outline {
-  const listed = listedHeadings(all);
-
-  if (new Set(listed.map(({ depth }) => depth)).size < 2) {
-    return {
-      kind: "flat",
-      entries: listed.map(({ slug, text }, index) => ({
-        number: String(index + 1),
-        slug,
-        title: text,
-      })),
-    };
-  }
-
-  const parts: OutlinePart[] = [];
-  let openPart: OutlinePart | undefined;
-  for (const { depth, slug, text } of listed) {
-    if (depth === 3 && openPart) {
-      openPart.sections.push({
-        number: `${parts.length}.${openPart.sections.length + 1}`,
-        slug,
-        title: text,
-      });
-      continue;
-    }
-    const part: OutlinePart = {
-      number: toRoman(parts.length + 1),
-      slug,
-      title: text,
-      sections: [],
-    };
-    parts.push(part);
-    if (depth === 2) openPart = part;
-  }
-  return { kind: "parts", parts };
+export function buildOutline(headings: MarkdownHeading[]): OutlineEntry[] {
+  let chapter = 0;
+  let section = 0;
+  let inChapter = false;
+  return headings
+    .filter(({ depth }) => depth === 2 || depth === 3)
+    .map(({ depth, slug, text }) => {
+      if (depth === 3 && inChapter) {
+        section += 1;
+        const number = `${chapter}.${section}`;
+        return { number, slug, title: text, level: "section" };
+      }
+      chapter += 1;
+      section = 0;
+      inChapter = depth === 2;
+      return { number: String(chapter), slug, title: text, level: "chapter" };
+    });
 }

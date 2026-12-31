@@ -1,111 +1,79 @@
 ---
-import type { Outline } from "~/utils/outline";
+import type { OutlineEntry } from "~/utils/outline";
 
 export interface Props {
-  outline: Outline;
+  outline: OutlineEntry[];
 }
 
 const { outline } = Astro.props;
 ---
 
-<nav class={outline.kind} aria-labelledby="contents-title" data-contents>
+<nav
+  class:list={{ long: outline.length > 12 }}
+  aria-labelledby="contents-title"
+  data-contents
+>
   <h2 id="contents-title" class="sr-only">Table of contents</h2>
-  {
-    outline.kind === "parts" ? (
-      <ol class="columns">
-        {outline.parts.map((part) => (
-          <li class="part">
-            <a class="part-title" href={`#${part.slug}`}>
-              {part.number}. {part.title}
-            </a>
-            {part.sections.length > 0 && (
-              <ol class="rows">
-                {part.sections.map((section) => (
-                  <li>
-                    <a class="row" href={`#${section.slug}`}>
-                      <span class="title">{section.title}</span>
-                      <span class="tabular">{section.number}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </li>
-        ))}
-      </ol>
-    ) : (
-      <ol class="rows">
-        {outline.entries.map((entry) => (
-          <li>
-            <a class="row" href={`#${entry.slug}`}>
-              <span class="title">{entry.title}</span>
-              <span class="tabular">{entry.number}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    )
-  }
+  <ol>
+    {
+      outline.map(({ number, slug, title, level }) => (
+        <li class={level}>
+          <a href={`#${slug}`}>
+            <span class="title">{title}</span>
+            <span class="tabular">{number}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
 </nav>
 
 <style>
   nav {
     position: relative;
-    margin-inline: auto;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .parts {
-    max-width: 960px;
-  }
-
-  .flat {
     max-width: 644px;
-    border-top: 1px solid var(--line);
-  }
-
-  .part {
-    break-inside: avoid;
-  }
-
-  .part:not(:last-child) {
-    margin-bottom: 40px;
-  }
-
-  .part-title {
-    display: block;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-    font-family: var(--font-serif);
-    font-size: 16px;
-    line-height: 24px;
-  }
-
-  .rows {
-    display: grid;
-    gap: 12px;
+    margin-inline: auto;
     padding-top: 24px;
+    border-top: 1px solid var(--line);
     font-family: var(--font-sans);
     font-size: 15px;
     font-weight: 420;
     line-height: 20px;
     letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: break-word;
   }
 
-  .row {
+  li {
+    padding-bottom: 12px;
+    break-inside: avoid;
+  }
+
+  .chapter:has(+ .section) {
+    break-after: avoid;
+  }
+
+  .section {
+    padding-left: 24px;
+    color: var(--muted);
+  }
+
+  a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 40px;
     gap: 24px;
   }
 
-  .part-title:hover,
-  .row:hover .title {
+  a:hover .title {
     text-decoration: underline;
   }
 
   @media (min-width: 840px) {
-    .columns {
+    .long {
+      max-width: 960px;
+    }
+
+    .long ol {
       columns: 2;
       column-gap: 160px;
     }

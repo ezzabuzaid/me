@@ -282,15 +282,6 @@
   content: counter(chapter) / "";
 }
 
-.prose[data-outline="parts"] :is(h2, h3:not(h2 ~ h3))::before {
-  content: counter(chapter, upper-roman);
-  content: counter(chapter, upper-roman) / "";
-  font-family: var(--font-serif);
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: normal;
-}
-
 .prose h4 {
   margin: 40px 0 16px;
   font-size: 18px;

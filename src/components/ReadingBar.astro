@@ -1,10 +1,10 @@
 ---
 import { ChevronLeft, ChevronRight, Menu } from "lucide-preact";
 
-import type { Outline } from "~/utils/outline";
+import type { OutlineEntry } from "~/utils/outline";
 
 export interface Props {
-  outline: Outline;
+  outline: OutlineEntry[];
 }
 
 const { outline } = Astro.props;
@@ -40,52 +40,18 @@ const { outline } = Astro.props;
   aria-label="Jump to section"
 >
   <div class="scroller" data-reading-scroller>
-    {
-      outline.kind === "parts" ? (
-        <ol class="rows parts">
-          {outline.parts.map((part) => (
-            <li class="part">
-              <a
-                class="part-title"
-                href={`#${part.slug}`}
-                data-label={`${part.number}. ${part.title}`}
-              >
-                <span class="title">{part.title}</span>
-              </a>
-              {part.sections.length > 0 && (
-                <ol class="sections">
-                  {part.sections.map((section) => (
-                    <li>
-                      <a
-                        href={`#${section.slug}`}
-                        data-label={`${section.number} ${section.title}`}
-                      >
-                        <span class="tabular">{section.number}</span>
-                        <span class="title">{section.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <ol class="rows">
-          {outline.entries.map((entry) => (
-            <li>
-              <a
-                href={`#${entry.slug}`}
-                data-label={`${entry.number} ${entry.title}`}
-              >
-                <span class="tabular">{entry.number}</span>
-                <span class="title">{entry.title}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      )
-    }
+    <ol class="rows">
+      {
+        outline.map(({ number, slug, title }) => (
+          <li>
+            <a href={`#${slug}`} data-label={`${number} ${title}`}>
+              <span class="tabular">{number}</span>
+              <span class="title">{title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </nav>
 
@@ -204,23 +170,16 @@ const { outline } = Astro.props;
   }
 
   .rows li,
-  .rows a,
-  .sections {
+  .rows a {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
-    row-gap: 4px;
-  }
-
-  .parts {
-    row-gap: 16px;
   }
 
   .rows a {
     color: var(--muted);
   }
 
-  .rows a.part-title,
   .rows a[aria-current] {
     color: var(--ink);
   }
@@ -230,7 +189,6 @@ const { outline } = Astro.props;
   }
 
   .title {
-    grid-column: 2;
     min-width: 0;
     overflow-wrap: break-word;
   }

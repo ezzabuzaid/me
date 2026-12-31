@@ -9,7 +9,7 @@ import TableOfContents from "~/components/TableOfContents.astro";
 import { SITE } from "~/config/seo";
 import Document from "~/layouts/Document.astro";
 import { calculateWordCount, filterPosts } from "~/utils/content";
-import { buildOutline, listedHeadings } from "~/utils/outline";
+import { buildOutline } from "~/utils/outline";
 import { findRelatedPosts } from "~/utils/seo";
 
 import "~/styles/markdown.css";
@@ -35,7 +35,7 @@ const { Content, headings } = await renderPost();
 
 const outline = buildOutline(headings);
 // A short post needs no contents list.
-const hasContents = listedHeadings(headings).length >= 3;
+const hasContents = outline.length >= 3;
 
 const wordCount = calculateWordCount(body);
 
@@ -77,7 +77,16 @@ const headProps = {
   <main class="flex-1">
     <article class="post-page">
       <header class="post-hero">
-        <h1 class="post-title">{post.title}</h1>
+        <h1 class="post-title">
+          {
+            post.title.split(/(?<=\/)/).map((part, index) => (
+              <Fragment>
+                {index > 0 && <wbr />}
+                {part}
+              </Fragment>
+            ))
+          }
+        </h1>
         <p class="post-description">{post.description}</p>
         {
           post.canonicalUrl && (
@@ -97,7 +106,7 @@ const headProps = {
 
       <div class="dotted-rule post-divider"></div>
 
-      <section class="prose" data-outline={outline.kind}>
+      <section class="prose">
         <Content />
       </section>
 
