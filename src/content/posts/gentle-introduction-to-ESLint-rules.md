@@ -138,6 +138,7 @@ Let's start with a simple example: prevent the developer from using the `var` ke
 
 <figcaption>In the shell, type `npx eslint use-let.js` to see the result for <u>use-let</u> rule.</figcaption>
 </figure>
+
 ## ESLint Rule
 
 I guess that's enough about how ESLint process your code, now it's the time to get more involved in writing code.
@@ -260,6 +261,7 @@ Completing the previous example this is how we can auto-fix the reported code. W
 <iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
   <figcaption>Make sure you're at no-var-kind.js file first, then in the shell, type `npx eslint no-var-kind.js --fix` to see the result for _no-var-kind_ rule.</figcaption>
 </figure>
+
 ### Fixer Object
 
 It has a few methods, each return a `fixing` object to mutate the source code, you can either pass the token/node or the range (location) of a token/node.
