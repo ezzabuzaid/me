@@ -86,6 +86,8 @@ Days later one of its own engineers conceded in public that the spyware was some
 
 Others used a harder word than the apology did, and a director of a security firm, which had reviewed Claude's notes on cryptography a week earlier, [called the tool spyware](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic). It was also the second time in 2026 that Anthropic was caught, for in July it [“removed hidden tracking code from Claude Code, its coding tool”](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic).[^second]
 
+Anthropic was not alone in this. On the last day of 2026 an OpenAI engineer admitted that its coding app had, since June, been sending people's unfinished code to the company [“even when analytics was turned off”](https://x.com/thsottiaux/status/2138705110570336332), and he called it [“a pretty unfortunate mistake”](https://x.com/thsottiaux/status/2138705110570336332). Outside researchers had [published that finding five weeks earlier](https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48#:~:text=Capture%20Firing%20While%20Opted%20Out), in an audit that also found code in the same app which can read a computer's serial number and hide the reading from the user's own log, though it was [switched off on the machine they tested](https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48#:~:text=the%20gate%20had%20not%20activated%20on%20our%20test%20host).
+
 <center class="pull">Safety, as they practice it, means that they can see into your machine and you cannot see into theirs.</center>
 
 The same habit shows in the model itself, as the company's own report on Fable 5, its top public model at the time, made plain in June. The report, called a model card, said of the model's limits on AI research that [“these safeguards will not be visible to the user”](https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf#page=13). The model would not refuse, but it would quietly do worse work and [“limit effectiveness through methods such as prompt modification, steering vectors, or parameter-efficient fine-tuning”](https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf#page=13). Users were outraged, and Anthropic said, [“We made the wrong tradeoff, and we apologize for not getting the balance right.”](https://gizmodo.com/one-ai-companys-overcaution-seems-to-be-many-users-sabotage-2000846414#:~:text=We%20made%20the%20wrong%20tradeoff%2C%20and%20we%20apologize%20for%20not%20getting%20the%20balance%20right.)
@@ -345,6 +347,8 @@ Each source is listed once, under the section that uses it first.
 - [The Navier-Stokes solution (OpenAI)](https://openai.com/index/navier-stokes-solution/)
 - [Inside Project Lily: the humans reading your ChatGPT chats (404 Media)](https://www.404media.co/inside-project-lily-the-humans-reading-your-chatgpt-chats/)
 - [System Card: Claude Opus 5.6 and Sonnet 5.6, 21 December 2026 (Anthropic)](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)
+- [Tibo Sottiaux of OpenAI on the Codex app (31 December 2026)](https://x.com/thsottiaux/status/2138705110570336332)
+- [Auditing OpenAI Codex Desktop, by Denis Vaulin and Oleksii Mai (23 November 2026)](https://dev.to/nehumorist/auditing-openai-codex-desktop-516-token-cutoffs-live-1-mib-git-diffs-and-unzeroed-sqlite-c48)
 
 **Danger**
 
