@@ -12,8 +12,6 @@ In this article, we're going to talk about how this is possible and how you can 
 
 For you who ain't familiar with [ESLint](https://eslint.org/), I recommend that you read about it in advance and perhaps try to see it in action. The writing presumes that you have at least little knowledge in configuring ESLint.
 
-All the code snippets are available in [Replit](https://replit.com/@EzzAbuzaid1/ESLint) - if you can't see the file in the caption, you've to manually navigate to it from the file explorer.
-
 ## Problems
 
 1. One day Javascript rolled out new ways to create a variable (using `let` and `const`) an after some investigation it was mandatory to adapt to the new way, your team agreed and left the office thinking you're crazy. The next day the team have forgotten and it was like nothing happened yesterday.
@@ -133,12 +131,6 @@ Let's start with a simple example: prevent the developer from using the `var` ke
 };
 ```
 
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-<figcaption>In the shell, type `npx eslint use-let.js` to see the result for <u>use-let</u> rule.</figcaption>
-</figure>
-
 ## ESLint Rule
 
 I guess that's enough about how ESLint process your code, now it's the time to get more involved in writing code.
@@ -207,12 +199,6 @@ To specify options, we need to write a valid JSON schema. the `schema` property 
 };
 ```
 
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>In the shell, type `npx eslint no-var-kind.js` to see the result for <u>no-var-kind</u> rule.</figcaption>
-</figure>
-
 Let's see how ESLint can fix this code for us...
 
 ## Rule Fixer
@@ -256,11 +242,6 @@ Completing the previous example this is how we can auto-fix the reported code. W
 ```
 
 <small>_Note: you shouldn't determine the node range that way, for the sake of not complicating the code, I've added 3 to the start position, for instance, if `var` start position is 5 then the end is 8 because `var` length is 3. Check out [the official rule] (https://github.com/eslint/eslint/blob/main/lib/rules/no-var.js)_ </small>
-
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-  <figcaption>Make sure you're at no-var-kind.js file first, then in the shell, type `npx eslint no-var-kind.js --fix` to see the result for _no-var-kind_ rule.</figcaption>
-</figure>
 
 ### Fixer Object
 
@@ -333,17 +314,11 @@ Second, the type in `meta` object needs to be `suggestion`. _You only need `hasS
 };
 ```
 
-<figure>
-
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
- <figcaption>In the shell, type `npx eslint no-ternary.js` to see the result for <u>no-ternary</u> rule.</figcaption>
-</figure>
-
 Let's take another example but with real suggestions now. the next rule will suggest that if the `var/let` is not being reassigned then it should be const instead.
 
 1. The `hasSuggestions` is true because the rule suggests fixes, also instead of adding `fix` function as part of the report object, we added it as part of the suggestion object in the `suggest` array.
 2. The context object has been used before to get the developer options and now it's used to get the whole source code.
-3. The [source code](<https://eslint.org/docs/latest/developer-guide/working-with-rules#context.getsourcecode()>) has plenty of useful methods that we are using to get access to the [tokens](#tokens)
+3. The [source code](<https://eslint.org/docs/latest/developer-guide/working-with-rules#context.getsourcecode()>) has plenty of useful methods that we are using to get access to the [tokens](#scanning)
 4. In a variable declaration, the first token is the variable keyword token and the next one is variable identifier token hence skip the first token.
 
 ```js
@@ -402,12 +377,6 @@ if (!reassigned) {
 }
 ```
 
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>Make sure you're at prefer-const.js file first, then in the shell, type `npx eslint prefer-const.js --fix --fix-type suggestion` to see the result for <u>prefer-const</u> rule. you can as well toggle the comment and rerun the command to see the result difference.</figcaption>
-</figure>
-
 _Suggestions are very helpful in the editor experience where it'll show you dropdown of fixes that you can choose from._
 
 ![VSCode ESLint suggestions](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/ebjgpr41crm2izg3q1kd.png)
@@ -428,8 +397,6 @@ exports.parseForESLint = function (code, options) {
 	};
 };
 ```
-
-[Parser configuration](https://replit.com/@EzzAbuzaid1/Eslint#.eslintrc.json)
 
 Most properly you'll find parsers for all popular extensions - A custom parser is useful in case you want to enrich the generated AST with other properties related to your project or if you're building a custom file extension.
 
@@ -485,7 +452,7 @@ ruleTester.run('use-let', rule, {
 
 This is an opinionated folder structure and nothing like what ESLint [recommend](https://eslint.org/docs/latest/developer-guide/working-with-rules)
 
-Will start with folder in the root workspace named "plugins", each folder under this one is a plugin folder with all files related to it. A plugin is essentially an **npm** package that you can either publish it to a registry or link it locally. All the examples in this article are [linked locally](https://replit.com/@EzzAbuzaid1/Eslint#package.json).
+Will start with folder in the root workspace named "plugins", each folder under this one is a plugin folder with all files related to it. A plugin is essentially an **npm** package that you can either publish it to a registry or link it locally. All the examples in this article are linked locally.
 
 _You do not have to use npm link for that, only add the plugin name and the path to it._
 
@@ -515,7 +482,7 @@ Let's write few more examples of ESLint rules and discover their potential.
 
 ### Image alternative text (img alt)
 
-Because we're validating HTML code we've to use a parser that can transform the HTML code to **AST**, so for that we'll use [eslint-html-parser](https://www.npmjs.com/package/eslint-html-parser) and add it in the _[.eslintrc.json](https://replit.com/@EzzAbuzaid1/Eslint#.eslintrc.json)_ file.
+Because we're validating HTML code we've to use a parser that can transform the HTML code to **AST**, so for that we'll use [eslint-html-parser](https://www.npmjs.com/package/eslint-html-parser) and add it in the _.eslintrc.json_ file.
 
 This rule will report a message in case `img` tag doesn't have the `alt` property.
 
@@ -579,12 +546,6 @@ The AST is - _some properties omitted for brevity_.
 };
 ```
 
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>In the shell, type `npx eslint img-alt.html` to see the result for <u>img-alt</u> rule.</figcaption>
-</figure>
-
 ### Figure Tag
 
 This rule will report a message in case `img` tag is not within `figure` tag.
@@ -619,12 +580,6 @@ This rule will report a message in case `img` tag is not within `figure` tag.
 };
 
 ```
-
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>In the shell, type `npx eslint img-figure.html` to see the result for <u>img-figure</u> rule.</figcaption>
-</figure>
 
 _Wait! challenge for you, complete the rule to report a message in case `figcaption` is not within the `figure` tag._
 
@@ -687,12 +642,6 @@ _<small>The why we've not actually did this because I want you to be wary of suc
 const log = console.log;
 log();
 ```
-
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>In the shell, type `npx eslint no-console.js` to see the result for <u>no-console</u> rule.</figcaption>
-</figure>
 
 ### Comments
 
@@ -779,12 +728,6 @@ for (const nextToken of tokens.slice(index + 2)) {
 	}
 }
 ```
-
-<figure>
-<iframe src="https://repl.it/@EzzAbuzaid1/Eslint?lite=true" width="100%" height="400" > </iframe>
-
-  <figcaption>In the shell, type `npx eslint private.js` to see the result for <u>private</u> rule.</figcaption>
-</figure>
 
 ### Deprecate a function
 

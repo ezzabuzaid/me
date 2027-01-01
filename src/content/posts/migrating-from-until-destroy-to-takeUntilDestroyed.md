@@ -354,11 +354,11 @@ Navigate to examples folder where you'll see how the code is migrated.
 
 ## Conclusion
 
-The `ts-morph` API although simple and to the point it still might confuse you if you're not familiar with the TypeScript compiler API. You can read the [Gentle Introduction To Typescript Compiler API](https://writer.sh/posts/gentle-introduction-to-typescript-compiler-api/) to get a better understanding of the TypeScript compiler API.
+The `ts-morph` API although simple and to the point it still might confuse you if you're not familiar with the TypeScript compiler API. You can read the [Gentle Introduction To Typescript Compiler API](/posts/gentle-introduction-to-typescript-compiler-api) to get a better understanding of the TypeScript compiler API.
 
 Make sure to run the script on a clean repository (commit any code) as it will modify the code in place.
 
 ## References
 
-- [Getting to Know the DestroyRef Provider in Angular](https://netbasal.com/getting-to-know-the-destroyref-provider-in-angular-9791aa096d77)
-- [Until Destroy](https://github.com/ngneat/until-destroy)
+- Getting to Know the DestroyRef Provider in Angular
+- [Until Destroy](https://www.npmjs.com/package/@ngneat/until-destroy)

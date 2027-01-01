@@ -109,6 +109,6 @@ export function mapPostToListItem(
 ): CollectionEntry<'posts'>['data'] & { href: string } {
 	return {
 		...post.data,
-		href: `/posts/${post.slug}`,
+		href: `/posts/${post.id}`,
 	};
 }

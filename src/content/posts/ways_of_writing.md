@@ -16,10 +16,7 @@ Open your colleague's calendar, find blank slots in their workday, and schedule 
 
 Before the first meeting, do thorough research, write a first draft, find terminologies you do not understand and prepare best-guess questions. The meeting time then goes into correcting you instead of briefing you.
 
-Record each meeting and watch it yourself. Only then let Claude help with the questions you forgot or never got the chance to ask.
-
-> [!IMPORTANT]
-> Claude must answer from the transcript, acting as a fact-checker, not a source.
+Record each meeting and watch it yourself. Only then let Claude help with the questions you forgot or never got the chance to ask. Claude must answer from the transcript, acting as a fact-checker, not a source.
 
 Once you have a final draft, send it to the people you interviewed and collect corrections. If time allows, send it to others on the team and ask what they understood and what they didn't, not what they think of it. Opinions tell you about the reviewer; comprehension tells you about the draft.
 

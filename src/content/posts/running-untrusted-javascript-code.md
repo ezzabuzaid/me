@@ -219,11 +219,11 @@ Moreover, you might benefit from taking a look at [`sysbox`](https://github.com/
 
 ## Other options
 
-- [Web Containers](https://webcontainers.dev/)
-- [MicroVM (Firecraker)](https://aws.amazon.com/firecracker/)
+- [Web Containers](https://webcontainers.io/)
+- [MicroVM (Firecraker)](https://firecracker-microvm.github.io/)
 - [Deno subhosting](https://deno.com/blog/subhosting)
 - [Wasmer](https://wasmer.io/)
-- [ShadowRealms](https://2ality.com/2022/04/shadow-realms.html)
+- [ShadowRealms](https://web.archive.org/web/20260218190239/https://2ality.com/2022/04/shadow-realms.html)
 
 ## Safest option
 

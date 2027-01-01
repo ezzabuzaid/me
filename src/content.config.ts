@@ -1,4 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 // biome-ignore lint/style/noNamespaceImport: This only affects SSG so this is fine to use here.
 import * as Icons from "lucide-preact";
 
@@ -27,7 +29,7 @@ const seoTitle = z.string().min(1, "Title is required");
 // =============================================================================
 
 const posts = defineCollection({
-	type: "content",
+	loader: glob({ base: "./src/content/posts", pattern: "*.{md,mdx}" }),
 	schema: z
 		.object({
 			/** Whether the post is archived (hidden from main listings) */
@@ -58,7 +60,7 @@ const posts = defineCollection({
 			title: seoTitle,
 
 			/** Optional canonical URL for cross-posted content */
-			canonicalUrl: z.string().url().optional(),
+			canonicalUrl: z.url().optional(),
 
 			/** Optional featured image for social sharing */
 			image: z.string().optional(),
@@ -67,7 +69,7 @@ const posts = defineCollection({
 });
 
 const projects = defineCollection({
-	type: "data",
+	loader: glob({ base: "./src/content/projects", pattern: "*.json" }),
 	schema: z
 		.object({
 			$schema: z.string().optional(),
@@ -84,14 +86,14 @@ const projects = defineCollection({
 });
 
 const socialLinks = defineCollection({
-	type: "data",
+	loader: glob({ base: "./src/content/socialLinks", pattern: "*.json" }),
 	schema: z
 		.object({
 			$schema: z.string().optional(),
 			icon: z.string(),
 			name: z.string(),
 			showLabel: z.coerce.boolean().optional().default(false),
-			url: z.string().url(),
+			url: z.url(),
 		})
 		.strict(),
 });

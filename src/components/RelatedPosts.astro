@@ -19,7 +19,7 @@ const { posts } = Astro.props;
     {
       posts.map((post) => (
         <li>
-          <a href={`/posts/${post.slug}`}>
+          <a href={`/posts/${post.id}`}>
             <span class="title">{post.data.title}</span>
             <span class="tabular">{post.data.publishedAt.getFullYear()}</span>
           </a>
@@ -45,8 +45,8 @@ const { posts } = Astro.props;
 
   h2 {
     font-family: var(--font-serif);
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 1rem;
+    line-height: 1.5rem;
     text-align: center;
   }
 
@@ -56,15 +56,16 @@ const { posts } = Astro.props;
     max-width: 644px;
     margin-inline: auto;
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 420;
-    line-height: 20px;
+    line-height: 1.25rem;
     letter-spacing: -0.02em;
   }
 
   a {
     display: grid;
-    grid-template-columns: 1fr 40px;
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+    overflow-wrap: anywhere;
     gap: 24px;
   }
 

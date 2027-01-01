@@ -337,7 +337,7 @@ export function findRelatedPosts(
 	if (currentTags.size === 0) {
 		// If no tags, return recent posts excluding current
 		return allPosts
-			.filter((p) => p.slug !== currentPost.slug)
+			.filter((p) => p.id !== currentPost.id)
 			.sort(
 				(a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
 			)
@@ -346,7 +346,7 @@ export function findRelatedPosts(
 
 	// Score posts by number of shared tags
 	const scored = allPosts
-		.filter((p) => p.slug !== currentPost.slug)
+		.filter((p) => p.id !== currentPost.id)
 		.map((post) => {
 			const postTags = new Set(
 				(post.data.tags || []).map((t) => t.toLowerCase()),
@@ -378,7 +378,7 @@ export function generateInternalLinkSuggestions(
 	const linkMap = new Map<string, CollectionEntry<"posts">[]>();
 
 	for (const post of posts) {
-		linkMap.set(post.slug, findRelatedPosts(post, posts, 5));
+		linkMap.set(post.id, findRelatedPosts(post, posts, 5));
 	}
 
 	return linkMap;

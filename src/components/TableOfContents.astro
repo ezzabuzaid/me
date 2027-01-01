@@ -6,62 +6,91 @@ export interface Props {
 }
 
 const { outline } = Astro.props;
+
+const parts: { part?: OutlineEntry; chapters: OutlineEntry[] }[] = [];
+for (const entry of outline) {
+  const last = parts.at(-1);
+  if (entry.level === "part") parts.push({ part: entry, chapters: [] });
+  else if (last?.part) last.chapters.push(entry);
+  else parts.push({ chapters: [entry] });
+}
 ---
 
-<nav
-  class:list={{ long: outline.length > 12 }}
-  aria-labelledby="contents-title"
-  data-contents
->
-  <h2 id="contents-title" class="sr-only">Table of contents</h2>
-  <ol>
-    {
-      outline.map(({ number, slug, title, level }) => (
-        <li class={level}>
-          <a href={`#${slug}`}>
-            <span class="title">{title}</span>
-            <span class="tabular">{number}</span>
+<nav aria-labelledby="contents-title" data-contents>
+  <h2 id="contents-title" class="sr-only">
+    Table of contents
+  </h2>
+  <ol class="parts">
+    {parts.map(({ part, chapters }) => (
+      <li>
+        {part && (
+          <a class="part" href={`#${part.slug}`}>
+            {part.number}. <span class="title">{part.title}</span>
           </a>
-        </li>
-      ))
-    }
+        )}
+        {chapters.length > 0 && (
+          <ol>
+            {chapters.map(({ number, slug, title }) => (
+              <li>
+                <a class="chapter" href={`#${slug}`}>
+                  <span class="title">{title}</span>
+                  <span class="number">{number}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </li>
+    ))}
   </ol>
 </nav>
 
 <style>
   nav {
-    position: relative;
-    max-width: 644px;
+    max-width: 960px;
     margin-inline: auto;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 420;
-    line-height: 20px;
-    letter-spacing: -0.02em;
     color: var(--ink);
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
-  li {
-    padding-bottom: 12px;
+  .parts > li {
     break-inside: avoid;
   }
 
-  .chapter:has(+ .section) {
-    break-after: avoid;
+  .parts > li + li:has(> .part) {
+    margin-top: 40px;
   }
 
-  .section {
-    padding-left: 24px;
-    color: var(--muted);
+  .parts > li:not(:has(> .part)) {
+    padding-bottom: 12px;
   }
 
-  a {
+  .part {
+    display: block;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  ol ol {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 40px;
-    gap: 24px;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 420;
+    line-height: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .part + ol {
+    padding-top: 24px;
+  }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.5rem;
+    gap: 16px;
   }
 
   a:hover .title {
@@ -69,11 +98,7 @@ const { outline } = Astro.props;
   }
 
   @media (min-width: 840px) {
-    .long {
-      max-width: 960px;
-    }
-
-    .long ol {
+    .parts {
       columns: 2;
       column-gap: 160px;
     }

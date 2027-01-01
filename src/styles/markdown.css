@@ -14,9 +14,9 @@
 
 .post-title {
   font-family: var(--font-sans);
-  font-size: 42px;
+  font-size: var(--title);
   font-weight: 400;
-  line-height: 48px;
+  line-height: calc(48 / 42);
   letter-spacing: -0.034em;
   color: var(--ink);
   text-wrap: balance;
@@ -25,15 +25,32 @@
 
 .post-description {
   max-width: 692px;
-  margin: 40px auto;
+  margin: 40px auto 24px;
   font-family: var(--font-serif);
-  font-size: 15.75px;
-  line-height: 24px;
+  font-size: 0.984375rem;
+  line-height: 1.5rem;
   color: var(--body);
   text-wrap: balance;
 }
 
-.post-original {
+.post-byline {
+  margin: 0 0 40px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 420;
+  line-height: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.post-action {
   display: inline-flex;
   align-items: center;
   height: 44px;
@@ -41,11 +58,11 @@
   border-radius: 9999px;
   background: var(--paper);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 1.5rem;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--button-ink);
 }
 
 .post-divider {
@@ -64,15 +81,15 @@
 
 @media (min-width: 840px) {
   .post-description {
-    font-size: 17.75px;
-    line-height: 28px;
+    font-size: 1.10938rem;
+    line-height: 1.75rem;
   }
 }
 
 @media (min-width: 1080px) {
   .post-title {
-    font-size: 64px;
-    line-height: 64px;
+    font-size: 4rem;
+    line-height: 4rem;
   }
 }
 
@@ -82,14 +99,18 @@
 
 .prose {
   --breakout: 811px;
+  /* The margin for notes. The text's right edge is 322px from the centre of
+     the window. Below 1360px a note narrows, to stay 32px inside the window. */
+  --side-gap: 100px;
+  --side: min(226px, 50vw - 322px - var(--side-gap) - 32px);
   /* flow-root keeps the last margin note inside the text's own box. */
   display: flow-root;
   max-width: 644px;
   margin-inline: auto;
   font-family: var(--font-serif);
-  font-size: 15.75px;
+  font-size: 0.984375rem;
   font-weight: 400;
-  line-height: 24px;
+  line-height: 1.5rem;
   color: var(--body);
   overflow-wrap: break-word;
 }
@@ -150,7 +171,7 @@
   padding: 0.15em 0.35em;
   border-radius: 4px;
   background: var(--paper);
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.85em;
   font-weight: 400;
   letter-spacing: normal;
@@ -169,10 +190,10 @@
   border: 0;
   border-left: 1px solid var(--line);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-style: normal;
   font-weight: 420;
-  line-height: 24px;
+  line-height: 1.5rem;
   letter-spacing: -0.02em;
   color: var(--body);
   quotes: none;
@@ -187,9 +208,9 @@
   margin: 40px 0;
   border-collapse: collapse;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 420;
-  line-height: 16px;
+  line-height: 1rem;
   letter-spacing: -0.02em;
 }
 
@@ -214,8 +235,8 @@
 
 @media (min-width: 840px) {
   .prose {
-    font-size: 17.75px;
-    line-height: 28px;
+    font-size: 1.10938rem;
+    line-height: 1.75rem;
   }
   .prose li {
     margin-block: 6px;
@@ -224,8 +245,8 @@
 
 /* ============================================================================
    HEADINGS
-   A chapter is an h2, or an h3 with no h2 before it. Every other h3 is a
-   section of the chapter above it, as in utils/outline.ts.
+   utils/rehype-parts.ts marks the h2 of a part, and the h3 of a section in a
+   post without parts. Every other h2 and h3 is a chapter title.
    ============================================================================ */
 
 .prose :is(h2, h3, h4) {
@@ -235,31 +256,63 @@
 }
 
 .prose :is(h2, h3) {
+  margin: 80px 0;
+  font-size: var(--title);
   font-weight: 400;
+  line-height: calc(48 / 42);
   letter-spacing: -0.034em;
   text-align: center;
   text-wrap: balance;
 }
 
-/* Sections */
-.prose h3 {
+/* Notion's page has no title of this size: its chapters have no sections. */
+.prose .section {
   margin: 80px 0 40px;
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 1.625rem;
+  line-height: 2rem;
 }
 
-/* Chapters */
-.prose :is(h2, h3:not(h2 ~ h3)) {
-  margin: 80px 0;
-  font-size: 42px;
-  line-height: 48px;
+/* The dotted line that opens a part, as wide as the contents list. */
+.prose .part {
+  --part-width: min(960px, 100vw - 64px);
+}
+
+.prose .part-label {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: normal;
+}
+
+.prose .part-label::before,
+.prose .part-label::after {
+  content: "";
+  height: 1px;
+  background: var(--dots);
+}
+
+.prose .part-label > span::before {
+  content: attr(data-numeral) ". ";
+}
+
+/* A part without chapters has its title below the line. */
+.prose .part-title::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 80px;
+  background: var(--dots);
 }
 
 .prose h4 {
   margin: 40px 0 16px;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
-  line-height: 24px;
+  line-height: 1.5rem;
   letter-spacing: -0.02em;
 }
 
@@ -271,36 +324,15 @@
   letter-spacing: -0.034em;
 }
 
-/* The anchor link is an empty inline box, so it takes no room in the line; its
-   mark hangs to the left of the heading's first word. */
-.prose a:has(> .icon-link) {
-  position: relative;
-  text-decoration: none;
-  color: var(--muted);
-}
-
-.prose .icon-link {
-  position: absolute;
-  right: 0.3em;
-  bottom: 0;
-  font-size: 0.6em;
-  line-height: 1;
-  opacity: 0;
-  transition: opacity 0.2s ease-out;
-}
-
-.prose .icon-link::before {
-  content: "¶";
-}
-
-.prose :is(h2, h3, h4, h5, h6):hover > a > .icon-link,
-.prose a:focus-visible > .icon-link {
-  opacity: 1;
-}
-
 @media (min-width: 600px) {
-  .prose :is(h2, h3:not(h2 ~ h3)) {
+  .prose :is(h2, h3):not(.section) {
     margin-block: 160px;
+  }
+  .prose .part-title::before {
+    margin-bottom: 160px;
+  }
+  .prose .part {
+    margin-inline: calc((100% - var(--part-width)) / 2);
   }
   .prose :is(h2, h3, h4) code:not(pre > code) {
     font-size: 0.85em;
@@ -308,9 +340,9 @@
 }
 
 @media (min-width: 1080px) {
-  .prose :is(h2, h3:not(h2 ~ h3)) {
-    font-size: 64px;
-    line-height: 64px;
+  .prose :is(h2, h3):not(.part-label, .section) {
+    font-size: 4rem;
+    line-height: 4rem;
   }
 }
 
@@ -342,9 +374,9 @@
 .prose figcaption {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 420;
-  line-height: 16px;
+  line-height: 1rem;
   letter-spacing: -0.02em;
   color: var(--muted);
 }
@@ -354,29 +386,66 @@
   text-align: center;
 }
 
+/* Code sits on a panel as wide as the text. */
 .prose pre {
-  padding: 24px;
+  /* The typography plugin makes code light on dark. */
+  background: none;
+  color: var(--ink);
+  padding: 20px 24px;
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 14px;
+  font-family: var(--font-code);
+  font-size: 0.8125rem;
   font-weight: 400;
-  line-height: 22px;
+  font-variant-ligatures: none;
+  line-height: 1.3125rem;
   letter-spacing: normal;
+  tab-size: 2;
+}
+
+.prose [data-rehype-pretty-code-figure],
+.prose > pre {
+  border-radius: 12px;
+  background: var(--paper);
 }
 
 .prose [data-rehype-pretty-code-title] {
-  display: flex;
-  align-items: center;
-  padding: 12px 24px;
-  border: 1px solid var(--line);
-  border-bottom: 0;
+  padding: 16px 24px 0;
+  color: var(--muted-on-paper);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.prose [data-rehype-pretty-code-title] + pre {
+  padding-top: 8px;
+}
+
+/* A line that goes on fades at the edge until it is scrolled to its end. */
+@property --more {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .prose pre {
+    mask-image: linear-gradient(to left, transparent, #000 var(--more));
+    animation: more-code linear;
+    animation-timeline: scroll(self inline);
+  }
+  @keyframes more-code {
+    from,
+    90% {
+      --more: 48px;
+    }
+  }
 }
 
 @media (min-width: 1080px) {
-  .prose > :is(figure, pre, p:has(> img:only-child)) {
+  .prose
+    > :is(
+      figure:not([data-rehype-pretty-code-figure]),
+      p:has(> img:only-child)
+    ) {
     margin-inline: calc((100% - var(--breakout)) / 2);
   }
   .prose
@@ -385,12 +454,6 @@
       p:has(> img:only-child)
     ) {
     margin-block: 80px;
-  }
-  .prose pre {
-    padding: 32px;
-  }
-  .prose [data-rehype-pretty-code-title] {
-    padding-inline: 32px;
   }
 }
 
@@ -408,91 +471,188 @@ code[data-theme*=" "] span {
   color: var(--shiki-dark);
 }
 
-/* Language icons */
-figcaption:is(
-    [data-language="js"],
-    [data-language="javascript"],
-    [data-language="ts"],
-    [data-language="typescript"],
-    [data-language="jsx"],
-    [data-language="tsx"],
-    [data-language="rs"],
-    [data-language="rust"],
-    [data-language="astro"]
-  )::before {
-  width: 16px;
-  height: 16px;
-  margin-right: 8px;
-}
-
-figcaption:is([data-language="js"], [data-language="javascript"])::before {
-  content: url("/lang/javascript.svg");
-}
-
-figcaption:is([data-language="ts"], [data-language="typescript"])::before {
-  content: url("/lang/typescript.svg");
-}
-
-figcaption:is([data-language="jsx"], [data-language="tsx"])::before {
-  content: url("/lang/react.svg");
-}
-
-figcaption:is([data-language="rs"], [data-language="rust"])::before {
-  content: url("/lang/rust.svg");
-}
-
-figcaption[data-language="astro"]::before {
-  content: url("/lang/astro-dark.svg");
-}
-
 /* ============================================================================
-   CALLOUTS — framed in the flow; notes and tips move to the margin when it
-   has room
+   SIDENOTES — a thought about a paragraph, beside it, or below it where the
+   window has no margin (utils/remark.mjs)
    ============================================================================ */
 
-.prose .callout {
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 20px;
+.prose .sidenote {
+  margin: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 420;
+  line-height: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--muted);
 }
 
-.prose .callout > h5 {
-  position: relative;
-  margin: 0 0 8px;
-  font-size: 12px;
+.prose .sidenote a {
+  color: inherit;
+}
+
+.prose :is(.sidenote, .callout) > p {
+  margin: 0;
+}
+
+.prose :is(.sidenote, .callout) > .title {
+  margin-bottom: 4px;
   font-weight: 500;
-  line-height: 16px;
   color: var(--ink);
 }
 
-.prose .callout > div > :last-child {
-  margin-bottom: 0;
+@media (min-width: 1280px) {
+  .prose .sidenote {
+    float: right;
+    clear: right;
+    width: var(--side);
+    margin: 0 calc(-1 * (var(--side-gap) + var(--side))) 24px 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .prose .noted {
+    position: relative;
+  }
+  .prose .noted > .sidenote {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--side-gap));
+    float: none;
+    margin: 0;
+  }
 }
 
-.prose .callout.warning > h5 {
-  color: #a5803a;
+/* ============================================================================
+   CALLOUTS — what harms a reader who misses it, on the panel that code has
+   ============================================================================ */
+
+.prose .callout {
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 420;
+  line-height: 1.25rem;
+  letter-spacing: -0.02em;
 }
 
-.prose .callout.caution > h5 {
-  color: #9c4f3f;
+/* ============================================================================
+   FOOTNOTES — beside the paragraph, or at the end of the chapter where the
+   window has no margin (utils/rehype-notes.ts)
+   ============================================================================ */
+
+.prose :is(.footnote, .chapter-notes) {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 420;
+  line-height: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.prose :is(.footnote, .chapter-notes) a {
+  color: inherit;
+}
+
+.prose .footnote {
+  display: none;
+}
+
+.prose .footnote p {
+  margin: 0;
+}
+
+.prose .chapter-notes {
+  margin-top: 40px;
+}
+
+.prose .chapter-notes p {
+  margin: 0 0 16px;
+}
+
+.prose .note-mark {
+  position: relative;
+  top: -6px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  vertical-align: baseline;
+}
+
+.prose .note-mark a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.prose .note-mark .wide {
+  display: none;
 }
 
 @media (min-width: 1280px) {
-  .prose > .callout:is(.note, .tip) {
-    --gap: 100px;
-    /* The text's right edge is 322px from the centre of the window. Below
-       1360px the note narrows so that it stays 32px inside the window. */
-    --width: min(226px, 50vw - 322px - var(--gap) - 32px);
+  .prose .footnote {
+    display: block;
     float: right;
     clear: right;
-    width: var(--width);
-    margin: 0 calc(-1 * (var(--gap) + var(--width))) 24px 0;
-    padding: 0;
-    border: 0;
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--muted);
+    width: var(--side);
+    margin: 0 calc(-1 * (var(--side-gap) + var(--side))) 24px 0;
+  }
+  .prose .chapter-notes,
+  .prose .note-mark .narrow {
+    display: none;
+  }
+  .prose .note-mark .wide {
+    display: inline;
+  }
+}
+
+/* ============================================================================
+   EPIGRAPH — the quotation that opens a chapter:
+   <figure class="epigraph"><blockquote>, then <figcaption> for its source
+   ============================================================================ */
+
+.prose h2:has(+ .epigraph) {
+  margin-bottom: 40px;
+}
+
+.prose > figure.epigraph {
+  margin-block: 0 80px;
+}
+
+.prose .epigraph blockquote {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.75rem;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+.prose .epigraph p {
+  text-wrap: balance;
+}
+
+.prose .epigraph a {
+  text-decoration: none;
+}
+
+.prose .epigraph a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 840px) {
+  .prose h2:has(+ .epigraph) {
+    margin-bottom: 56px;
+  }
+  .prose .epigraph blockquote {
+    font-size: 1.5rem;
+    line-height: 2.125rem;
   }
 }
 
@@ -503,9 +663,9 @@ figcaption[data-language="astro"]::before {
 .prose :is(.bt-card, .bt-arrow, .pipeline-flow) {
   margin: 24px 0;
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 420;
-  line-height: 20px;
+  line-height: 1.25rem;
   letter-spacing: -0.02em;
 }
 
@@ -555,8 +715,8 @@ figcaption[data-language="astro"]::before {
   overflow-x: auto;
   border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
   white-space: pre;
 }
 

@@ -9,14 +9,14 @@
   position: sticky;
   top: 96px;
   align-self: start;
-  font: 420 14px/20px var(--font-sans);
+  font: 420 0.875rem/1.25rem var(--font-sans);
   letter-spacing: -0.02em;
 }
 .desktop-filters legend {
   margin-bottom: 12px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 .filter-option {
   display: flex;
@@ -63,17 +63,17 @@
   height: 36px;
   padding-inline: 16px;
   margin-top: 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 /* --body, not --muted: small muted text on paper is under 4.5:1 */
 .tag-chip {
   padding: 6px 12px;
   color: var(--body);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 420;
-  line-height: 16px;
+  line-height: 1rem;
 }
 .tag-chip:hover {
   color: var(--ink);
@@ -137,25 +137,25 @@
 .collection-kicker {
   margin-bottom: 12px;
   color: var(--muted);
-  font: 420 14px/20px var(--font-sans);
+  font: 420 0.875rem/1.25rem var(--font-sans);
   letter-spacing: -0.02em;
 }
 .collection-title {
   margin-bottom: 16px;
-  font: 400 42px/48px var(--font-sans);
+  font: 400 var(--title) / calc(48 / 42) var(--font-sans);
   letter-spacing: -0.034em;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
 .collection-description {
   color: var(--body);
-  font: 400 15.75px/24px var(--font-serif);
+  font: 400 0.984375rem/1.5rem var(--font-serif);
 }
 .collection-back {
   display: inline-block;
   margin-bottom: 24px;
   color: var(--muted);
-  font: 420 14px/20px var(--font-sans);
+  font: 420 0.875rem/1.25rem var(--font-sans);
   letter-spacing: -0.02em;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -171,7 +171,7 @@
 }
 .project-meta,
 .project-visit {
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   letter-spacing: -0.02em;
 }
 .project-meta {
@@ -227,13 +227,13 @@
   border-radius: 9999px;
   background: var(--canvas);
   color: var(--ink);
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .article-title {
-  font: 500 20px/26px var(--font-sans);
+  font: 500 1.25rem/1.625rem var(--font-sans);
   letter-spacing: -0.02em;
   margin: 0 0 6px;
   text-wrap: wrap;
@@ -245,12 +245,12 @@
 }
 .article-description {
   color: var(--body);
-  font: 400 15.75px/24px var(--font-serif);
+  font: 400 0.984375rem/1.5rem var(--font-serif);
   margin: 0 0 8px;
 }
 .article-date {
   color: var(--muted);
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   margin: 0;
@@ -322,7 +322,7 @@
   gap: 16px;
   margin: 10px 0 5px;
   padding: 10px 0;
-  font: 420 14px/20px var(--font-sans);
+  font: 420 0.875rem/1.25rem var(--font-sans);
   letter-spacing: -0.02em;
 }
 .archive-toolbar h2 span {
@@ -359,7 +359,7 @@
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   padding: 8px 0;
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   letter-spacing: -0.02em;
 }
 .archive-columns > :last-child {
@@ -376,9 +376,9 @@
   grid-row: 1;
   margin: 0;
   min-width: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 420;
-  line-height: 20px;
+  line-height: 1.25rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -392,7 +392,7 @@
   grid-row: 1;
   text-align: right;
   color: var(--muted);
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -418,8 +418,8 @@
   margin-bottom: 8px;
 }
 .view-dense .article-title {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
 }
 .view-dense .article-tag {
   margin: -40px 8px 16px 0;
@@ -439,7 +439,7 @@
   flex-direction: column;
   align-items: center;
   padding-top: 1.5rem;
-  font: 420 12px/16px var(--font-sans);
+  font: 420 0.75rem/1rem var(--font-sans);
   letter-spacing: -0.02em;
   color: var(--muted);
 }
@@ -450,13 +450,13 @@
   padding: 4rem 0 8rem;
 }
 .directory-empty h2 {
-  font: 400 32px/38px var(--font-sans);
+  font: 400 2rem/2.375rem var(--font-sans);
   letter-spacing: -0.034em;
   text-wrap: balance;
 }
 .directory-empty p {
   margin-top: 1rem;
-  font: 400 15.75px/24px var(--font-serif);
+  font: 400 0.984375rem/1.5rem var(--font-serif);
   color: var(--body);
 }
 @media (min-width: 600px) {
@@ -466,14 +466,14 @@
 }
 @media (min-width: 840px) {
   .collection-description {
-    font-size: 17.75px;
-    line-height: 28px;
+    font-size: 1.10938rem;
+    line-height: 1.75rem;
   }
 }
 @media (min-width: 1080px) {
   .collection-page .collection-title {
-    font-size: 64px;
-    line-height: 64px;
+    font-size: 4rem;
+    line-height: 4rem;
   }
 }
 @media (max-width: 1024px) {
@@ -502,6 +502,7 @@
     align-items: center;
     gap: 12px;
     flex-basis: 100%;
+    min-width: 0;
     height: 40px;
     border: 1px solid var(--line);
     border-radius: 9999px;
@@ -509,8 +510,8 @@
   }
   .mobile-filters > span {
     color: var(--muted);
-    font-size: 12px;
-    line-height: 16px;
+    font-size: 0.75rem;
+    line-height: 1rem;
   }
   .mobile-filters select {
     appearance: none;
@@ -529,7 +530,7 @@
     margin: 0;
     max-width: none;
     flex: 1;
-    min-width: 12rem;
+    min-width: min(12rem, 100%);
   }
 }
 @media (min-width: 768px) and (max-width: 1024px) {
@@ -571,4 +572,10 @@
   .view-dense {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.article-description mark {
+  background: none;
+  font-weight: 700;
+  color: var(--ink);
 }

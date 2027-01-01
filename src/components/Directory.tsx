@@ -1,5 +1,8 @@
 import { ChevronDown, Grid2X2, Grid3X3, List, Search, X } from "lucide-preact";
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
+
+import { type Mention, searchPosts } from "~/utils/search";
+
 import { ArticleArtwork } from "./ArticleArtwork";
 import { BlogListItem } from "./BlogListItem";
 import "~/styles/directory.css";
@@ -31,14 +34,38 @@ export function Directory({ posts }: { posts: DirectoryPost[] }) {
     ...new Set(posts.flatMap((post) => post.tags.slice(0, 1))),
   ].sort();
   const search = query.trim().toLocaleLowerCase();
-  const filtered = posts.filter(
-    (post) =>
-      (!tag || post.tags.includes(tag)) &&
-      (!search ||
-        `${post.title} ${post.description} ${post.tags.join(" ")}`
-          .toLocaleLowerCase()
-          .includes(search)),
-  );
+  const [mentions, setMentions] = useState(new Map<string, Mention>());
+  useEffect(() => {
+    if (!search) {
+      setMentions(new Map());
+      return undefined;
+    }
+    let current = true;
+    searchPosts(search).then(
+      (found) => {
+        if (current && found) setMentions(found);
+      },
+      // Without the index, titles and topics are still searched.
+      (error) => console.warn("The text of posts is not searched:", error),
+    );
+    return () => {
+      current = false;
+    };
+  }, [search]);
+  const named = (post: DirectoryPost) =>
+    `${post.title} ${post.description} ${post.tags.join(" ")}`
+      .toLocaleLowerCase()
+      .includes(search);
+  const filtered = posts
+    .filter(
+      (post) =>
+        (!tag || post.tags.includes(tag)) &&
+        (!search || named(post) || mentions.has(post.href)),
+    )
+    // A post whose title or topic matches comes before one that mentions it.
+    .sort((a, b) => (search ? Number(named(b)) - Number(named(a)) : 0));
+  const mentionOf = (post: DirectoryPost) =>
+    search && !named(post) ? mentions.get(post.href) : undefined;
   const featured = filtered.slice(0, 6);
   const remaining = filtered.slice(6);
   const visible = remaining.slice(0, limit);
@@ -130,7 +157,11 @@ export function Directory({ posts }: { posts: DirectoryPost[] }) {
         {featured.length > 0 ? (
           <section class="featured-articles" aria-label="Featured articles">
             {featured.map((post) => (
-              <ArticleCard key={post.slug} post={post} />
+              <ArticleCard
+                key={post.slug}
+                post={post}
+                mention={mentionOf(post)}
+              />
             ))}
           </section>
         ) : (
@@ -186,9 +217,17 @@ export function Directory({ posts }: { posts: DirectoryPost[] }) {
               )}
               {visible.map((post) =>
                 layout === "list" ? (
-                  <PostListItem key={post.slug} post={post} />
+                  <PostListItem
+                    key={post.slug}
+                    post={post}
+                    mention={mentionOf(post)}
+                  />
                 ) : (
-                  <ArticleCard key={post.slug} post={post} />
+                  <ArticleCard
+                    key={post.slug}
+                    post={post}
+                    mention={mentionOf(post)}
+                  />
                 ),
               )}
             </div>
@@ -214,12 +253,23 @@ export function Directory({ posts }: { posts: DirectoryPost[] }) {
   );
 }
 
-function PostListItem({ post }: { post: DirectoryPost }) {
+interface EntryProps {
+  post: DirectoryPost;
+  mention: Mention | undefined;
+}
+
+function Summary({ post, mention }: EntryProps) {
+  if (!mention) return <>{post.description}</>;
+  // Pagefind escapes the text and adds only <mark>.
+  return <span dangerouslySetInnerHTML={{ __html: mention.excerpt }} />;
+}
+
+function PostListItem({ post, mention }: EntryProps) {
   return (
     <BlogListItem
-      href={post.href}
+      href={mention?.href ?? post.href}
       title={post.title}
-      description={post.description}
+      description={<Summary post={post} mention={mention} />}
       metadata={
         <time dateTime={post.publishedAt}>
           {post.publishedAt.replaceAll("-", ".")}
@@ -232,11 +282,11 @@ function PostListItem({ post }: { post: DirectoryPost }) {
   );
 }
 
-function ArticleCard({ post }: { post: DirectoryPost }) {
+function ArticleCard({ post, mention }: EntryProps) {
   const topic = post.tags[0] ?? "Notes";
   return (
     <article class="article-card">
-      <a href={post.href}>
+      <a href={mention?.href ?? post.href}>
         <div class="article-artwork">
           {post.image ? (
             <img src={post.image} alt="" loading="lazy" />
@@ -246,7 +296,9 @@ function ArticleCard({ post }: { post: DirectoryPost }) {
         </div>
         <span class="article-tag">{topic}</span>
         <h2 class="article-title">{post.title}</h2>
-        <p class="article-description">{post.description}</p>
+        <p class="article-description">
+          <Summary post={post} mention={mention} />
+        </p>
         <time class="article-date" dateTime={post.publishedAt}>
           {post.publishedAt.replaceAll("-", ".")}
         </time>

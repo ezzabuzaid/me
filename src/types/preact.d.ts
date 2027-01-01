@@ -1,13 +1,8 @@
-import 'preact';
+import "preact";
 
-declare module 'preact' {
-	// biome-ignore lint/style/noNamespace: <explanation>
-	namespace JSX {
-		interface HTMLAttributes<RefType extends EventTarget = EventTarget>
-			extends ClassAttributes<RefType>,
-				DOMAttributes<RefType>,
-				AriaAttributes {
-			tw?: string;
-		}
-	}
+declare module "preact" {
+  interface HTMLAttributes {
+    /** Tailwind classes that Satori reads in the share images. */
+    tw?: string;
+  }
 }

@@ -29,9 +29,9 @@ The **first option** is about having your own npm on a server so that you can pr
 @january:registry=https://packages.january.sh/
 ```
 
-I only know about [Verdaccio](~https://verdaccio.org/~), which can make it possible for you without having to set up the API for publishing and installing.
+I only know about [Verdaccio](https://verdaccio.org/), which can make it possible for you without having to set up the API for publishing and installing.
 
-The **second option** was to use [GitHub Packages](~https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry~). I've used it a few times to host internal packages for clients but never for public ones. After looking deeper into the documentation, it seems that an authentication token is required for almost every action (publishing, installing, etc.), so I had to pass.
+The **second option** was to use [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). I've used it a few times to host internal packages for clients but never for public ones. After looking deeper into the documentation, it seems that an authentication token is required for almost every action (publishing, installing, etc.), so I had to pass.
 
 The **third option**, which I’m using at the moment, is to manually tar the packages, publish them to a file storage, and have the developers reference the full URL in package.json instead of the version.
 
@@ -65,7 +65,7 @@ Even `npm update` won’t work AFAIK given that it uses semver checks to determi
 
 ---
 
-From the implementation perspective, I'm using git tags to keep up with package versions (managed for me by the fabulous [NX](~https://nx.dev/~) tooling).
+From the implementation perspective, I'm using git tags to keep up with package versions (managed for me by the fabulous [NX](https://nx.dev/) tooling).
 
 It works by manually running the script below, that will
 

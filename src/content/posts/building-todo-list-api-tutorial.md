@@ -10,8 +10,6 @@ Chances you’ve built a todo list app/website before is high, especially in you
 
 Today, we are going to look at new way of building a simple todo list API and deploying it using January (bear in mind that January is still in alpha so there are many bugs floating around).
 
-To follow the writing jump to the [playground](https:/app.january.sh) and wait few seconds for it to activate.
-
 January constitutes of two main parts.
 
 1. Extensions: To customise and configure the codebase.
@@ -23,8 +21,6 @@ It’s worth highlighting two essential functions in CanonLang.
 - `workflow`: It’s more or less an endpoint handler (controller action if you’re coming from C# world)
 
 - `table`: a representation of a database table.
-
-**Hint**: in the playground, press “command/ctrl + K“ to get help from AI.
 
 Typically when you hear the word workflow it’ll trigger a picture of connected nodes with a trigger in you mind which is true when visual defining a workflow but here the case albeit true in definition is different in declaration as it maps 1:1 with what you already know about backend API development.
 

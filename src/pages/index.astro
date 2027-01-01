@@ -18,8 +18,8 @@ const posts = await getCollection("posts").then((posts) =>
     .sort(sortPostsByFeatured)
     .map(
       (post): DirectoryPost => ({
-        slug: post.slug,
-        href: `/posts/${post.slug}`,
+        slug: post.id,
+        href: `/posts/${post.id}`,
         title: post.data.title,
         description: post.data.description,
         tags: post.data.tags,

@@ -64,7 +64,7 @@ Write next from <span class="hl">Calendar</span> blog using <span class="hl">.cl
 
 The drafts come from an agent skill I built specifically for writing blog posts. It takes the topic, researches the codebase for context, and produces a full draft. I do the final review — read it, fix the parts that sound off, add personal touches, and publish.
 
-> [!TIP] The division of labor
+> [!NOTE] The division of labor
 > The agent handles the blank-page problem. I handle the voice.
 
 The site has a library of rich components — animated callouts, interactive code blocks, comparison tables, and more. The agent is equipped with an animation skill and encouraged to reach for these components instead of plain text whenever they serve the content. Each time it writes a post, it can reuse an existing component or create a new one tailored to the piece. Over time, this grows the component library organically. Posts written months apart end up sharing visual language, and the library gets richer with every draft.

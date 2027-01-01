@@ -1,12 +1,12 @@
-import type { ComponentChildren, JSX } from "preact";
+import type { ComponentChildren } from "preact";
 
-type Props = Pick<
-  JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
-  "target" | "rel" | "children"
-> & {
+type Props = {
+  target?: string;
+  rel?: string;
+  children?: ComponentChildren;
   href: string;
   title: string;
-  description: string;
+  description: ComponentChildren;
   metadata: ComponentChildren;
   topic: ComponentChildren;
 };

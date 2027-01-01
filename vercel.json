@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "dnf install -y pango python3.13-pip google-noto-emoji-color-fonts && python3.13 -m pip install weasyprint==70.0 && npx --yes npm@latest ci"
+}

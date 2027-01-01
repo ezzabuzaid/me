@@ -1,0 +1,352 @@
+/* The PDF of a post, set by WeasyPrint (utils/pdf.ts). The site's own styles
+   are not loaded, so this file styles every element that a post can hold. */
+
+@font-face {
+  font-family: "Besley";
+  font-style: normal;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Besley";
+  font-style: italic;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-latin-wght-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Besley Ext";
+  font-style: normal;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-latin-ext-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Besley Ext";
+  font-style: italic;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-latin-ext-wght-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Besley Extra";
+  font-style: normal;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-extra-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Besley Extra";
+  font-style: italic;
+  src: url("../../node_modules/@fontsource-variable/besley/files/besley-extra-wght-italic.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Paper Mono";
+  font-style: normal;
+  src: url("../../node_modules/@fontsource-variable/paper-mono/files/paper-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Paper Mono Extra";
+  font-style: normal;
+  src: url("../../node_modules/@fontsource-variable/paper-mono/files/paper-mono-extra-wght-normal.woff2")
+    format("woff2");
+}
+
+@page {
+  size: A4;
+  margin: 24mm 33mm 26mm;
+  @bottom-center {
+    content: counter(page);
+    font:
+      9pt "Besley",
+      "Besley Ext",
+      "Besley Extra",
+      serif;
+    color: #777;
+  }
+  @footnote {
+    border-top: 0.5pt solid #999;
+    padding-top: 5pt;
+    margin-top: 10pt;
+  }
+}
+
+html {
+  font:
+    10.5pt/1.62 "Besley",
+    "Besley Ext",
+    "Besley Extra",
+    serif;
+  color: #1a1a1a;
+}
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* Title */
+h1 {
+  margin: 0 0 4pt;
+  font-size: 28pt;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.description {
+  margin: 0 0 5pt;
+  font-size: 12pt;
+  font-style: italic;
+  color: #555;
+}
+.byline {
+  margin: 0 0 22pt;
+  font-size: 9pt;
+  letter-spacing: 0.03em;
+  color: #777;
+}
+
+/* Text */
+h2,
+h3,
+h4 {
+  break-after: avoid;
+}
+h2 {
+  margin: 34pt 0 10pt;
+  font-size: 18.5pt;
+  line-height: 1.25;
+}
+h3 {
+  margin: 22pt 0 5pt;
+  font-size: 12.5pt;
+}
+h4 {
+  margin: 16pt 0 4pt;
+  font-size: 10.5pt;
+}
+p {
+  margin: 0 0 10.5pt;
+  orphans: 3;
+  widows: 3;
+}
+a {
+  color: inherit;
+  text-decoration: underline 0.5pt #9db4c8;
+  text-underline-offset: 2pt;
+}
+:is(ul, ol) {
+  margin: 0 0 10.5pt;
+  padding-left: 16pt;
+}
+li {
+  margin-bottom: 6pt;
+}
+li > :is(ul, ol, p:last-child) {
+  margin-bottom: 0;
+}
+sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+hr {
+  height: auto;
+  margin: 16pt 0;
+  border: 0;
+  text-align: center;
+  color: #777;
+  break-after: avoid;
+}
+hr::before {
+  content: "* * *";
+}
+
+/* Quotations and notes */
+blockquote {
+  margin: 18pt 0 20pt;
+  padding: 2pt 0 2pt 14pt;
+  border-left: 2.5pt solid #0b4f8a;
+  font-size: 11.5pt;
+  font-style: italic;
+  break-inside: avoid;
+}
+blockquote :is(p, ul, ol):last-child {
+  margin-bottom: 0;
+}
+blockquote a {
+  text-decoration: none;
+}
+center {
+  margin: 0 0 10.5pt;
+  text-align: center;
+}
+.pull {
+  margin: 20pt 12mm;
+  font-size: 15pt;
+  line-height: 1.35;
+  color: #0b4f8a;
+  break-inside: avoid;
+}
+:is(.sidenote, .callout) {
+  margin: 0 0 10.5pt;
+  font-size: 9pt;
+  line-height: 1.45;
+  break-inside: avoid;
+}
+.sidenote {
+  color: #666;
+}
+.callout {
+  padding: 8pt 10pt;
+  border-radius: 5pt;
+  background: #f6f5f4;
+}
+:is(.sidenote, .callout) p {
+  margin: 0;
+}
+:is(.sidenote, .callout) .title {
+  margin-bottom: 2pt;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+/* Footnotes, which the page shows beside the text or after the chapter. */
+.footnote {
+  float: footnote;
+  footnote-policy: line;
+  font-size: 8.5pt;
+  line-height: 1.4;
+}
+.footnote::footnote-call,
+.footnote::footnote-marker {
+  content: none;
+}
+.chapter-notes,
+.note-mark .narrow {
+  display: none;
+}
+.note-mark a {
+  text-decoration: none;
+}
+
+.epigraph {
+  margin: 2pt 0 16pt;
+  break-after: avoid;
+  break-inside: avoid;
+}
+.epigraph blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 10.5pt;
+  color: #333;
+}
+.epigraph figcaption {
+  margin-top: 3pt;
+  font-size: 8.5pt;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  color: #777;
+}
+
+/* Figures and tables */
+figure {
+  margin: 18pt 0 20pt;
+}
+figure:not([data-rehype-pretty-code-figure]) {
+  break-inside: avoid;
+}
+figcaption {
+  margin-top: 8pt;
+  font-size: 8.5pt;
+  font-style: italic;
+  line-height: 1.4;
+  color: #444;
+}
+img {
+  display: block;
+  max-width: 100%;
+  max-height: 200mm;
+  margin: 0 auto;
+}
+table {
+  width: 100%;
+  margin: 18pt 0;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  line-height: 1.4;
+}
+th {
+  padding: 3pt 5pt;
+  border-bottom: 1pt solid #1a1a1a;
+  text-align: left;
+  vertical-align: bottom;
+}
+td {
+  padding: 5pt;
+  border-bottom: 0.5pt solid #ccc;
+  vertical-align: top;
+}
+tr {
+  break-inside: avoid;
+}
+
+/* Code */
+code,
+.content-graph {
+  font-family: "Paper Mono", "Paper Mono Extra", monospace;
+  font-variant-ligatures: none;
+  font-size: 0.85em;
+}
+pre {
+  margin: 12pt 0 14pt;
+  padding: 8pt 10pt;
+  border-radius: 5pt;
+  background: #f6f5f4;
+  font-size: 9pt;
+  line-height: 1.55;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  orphans: 4;
+  widows: 4;
+}
+/* rehype-pretty-code sets an inline grid, which gives each line break a row. */
+pre code {
+  display: block !important;
+}
+code span {
+  color: var(--shiki-light);
+}
+[data-rehype-pretty-code-title] {
+  margin: 0 0 -8pt;
+  font-style: normal;
+  break-after: avoid;
+}
+
+/* Diagrams */
+:is(.bt-card, .stage) {
+  padding: 6pt 10pt;
+  border: 0.5pt solid #ccc;
+  break-inside: avoid;
+}
+.bt-card > :last-child {
+  margin-bottom: 0;
+}
+:is(.bt-card, .pipeline-flow, .content-graph) {
+  margin: 12pt 0;
+  font-size: 9pt;
+}
+.stage {
+  display: flex;
+  gap: 8pt;
+}
+.label {
+  min-width: 52pt;
+  font-weight: bold;
+}
+:is(.arrow, .bt-arrow) {
+  text-align: center;
+  color: #777;
+}
+.content-graph {
+  padding: 8pt 10pt;
+  border: 0.5pt solid #ccc;
+  white-space: pre;
+}

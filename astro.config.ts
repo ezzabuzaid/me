@@ -1,15 +1,15 @@
 import { defineConfig } from "astro/config";
 
 // Astro Integrations
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import preact from "@astrojs/preact";
 import sitemap, { ChangeFreqEnum, type SitemapItem } from "@astrojs/sitemap";
 import icon from "astro-icon";
-import robotsTxt from "astro-robots-txt";
+import pagefind from "astro-pagefind";
 
 // Vite Plugins
 import tailwind from "@tailwindcss/vite";
-import { base64 } from "vite-plugin-base64";
 
 // biome-ignore lint/nursery/useImportRestrictions: Astro cannot read the local `tsconfig.json` to resolve import path aliases
 import { rehypePlugins, remarkPlugins } from "./src/utils/markdown.ts";
@@ -118,14 +118,14 @@ function sitemapSerialize(item: SitemapItem): SitemapItem {
 // https://astro.build/config
 export default defineConfig({
 	adapter: vercel(),
+	// The default drops the space between two elements on separate lines.
+	compressHTML: true,
 
 	integrations: [
 		icon(),
 		mdx(),
 		preact(),
-		robotsTxt({
-			sitemap: new URL("/sitemap-index.xml", site).href,
-		}),
+		pagefind(),
 		sitemap({
 			filter: sitemapFilter,
 			serialize: sitemapSerialize,
@@ -140,8 +140,7 @@ export default defineConfig({
 	],
 
 	markdown: {
-		rehypePlugins,
-		remarkPlugins,
+		processor: unified({ rehypePlugins, remarkPlugins }),
 		// Note: We disable syntax highlighting here because we're using `rehype-pretty-code` instead
 		syntaxHighlight: false,
 	},
@@ -153,7 +152,7 @@ export default defineConfig({
 	site,
 
 	vite: {
-		plugins: [base64() as any, tailwind() as any] as any,
+		plugins: [tailwind() as any] as any,
 		ssr: {
 			// Note: These dependencies are only required for builds to work as
 			// they are used to generate OpenGraph images.

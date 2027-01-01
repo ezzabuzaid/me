@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 			.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
 			// Map to paths
 			.map((props) => ({
-				params: { slug: props.slug },
+				params: { slug: props.id },
 				props,
 			}))
 	);
@@ -32,7 +32,7 @@ export async function getStaticPaths() {
 
 type Post = CollectionEntry<'posts'>;
 
-export const GET: APIRoute<Post, Pick<Post, 'slug'>> = async (context) => {
+export const GET: APIRoute<Post, { slug: string }> = async (context) => {
 	const post = (await getEntry('posts', context.params.slug)) as Post;
 
 	return await ImageResponse(OGPost({ post }));

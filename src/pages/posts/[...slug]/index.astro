@@ -1,12 +1,13 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
+import { format } from "date-fns";
 
 import Head from "~/components/Head.astro";
 import PostTags from "~/components/PostTags.astro";
 import ReadingBar from "~/components/ReadingBar.astro";
 import RelatedPosts from "~/components/RelatedPosts.astro";
 import TableOfContents from "~/components/TableOfContents.astro";
-import { SITE } from "~/config/seo";
+import { AUTHOR, SITE } from "~/config/seo";
 import Document from "~/layouts/Document.astro";
 import { calculateWordCount, filterPosts } from "~/utils/content";
 import { buildOutline } from "~/utils/outline";
@@ -20,18 +21,20 @@ import type { CollectionEntry } from "astro:content";
 export async function getStaticPaths() {
   const posts = await getCollection("posts", filterPosts({ archived: true }));
 
-  return posts.map((props) => ({
-    params: { slug: props.slug },
-    props: { ...props, allPosts: posts },
+  return posts.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allPosts: posts },
   }));
 }
 
-export type Props = CollectionEntry<"posts"> & {
+export type Props = {
+  entry: CollectionEntry<"posts">;
   allPosts: CollectionEntry<"posts">[];
 };
 
-const { render: renderPost, data: post, body, slug, allPosts } = Astro.props;
-const { Content, headings } = await renderPost();
+const { entry, allPosts } = Astro.props;
+const { data: post, body, id: slug } = entry;
+const { Content, headings } = await render(entry);
 
 const outline = buildOutline(headings);
 // A short post needs no contents list.
@@ -40,8 +43,7 @@ const hasContents = outline.length >= 3;
 const wordCount = calculateWordCount(body);
 
 // Find related posts based on shared tags
-const currentPost = { slug, data: post } as CollectionEntry<"posts">;
-const relatedPosts = findRelatedPosts(currentPost, allPosts, 3);
+const relatedPosts = findRelatedPosts(entry, allPosts, 3);
 
 // Build article data for SEO
 const articleData = {
@@ -88,25 +90,36 @@ const headProps = {
           }
         </h1>
         <p class="post-description">{post.description}</p>
-        {
-          post.canonicalUrl && (
-            <a
-              href={post.canonicalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="post-original"
-            >
-              Read the original ↗
-            </a>
-          )
-        }
+        <p class="post-byline">
+          {AUTHOR.name} ·{" "}
+          <time datetime={format(post.publishedAt, "yyyy-MM-dd")}>
+            {format(post.publishedAt, "d MMMM yyyy")}
+          </time>
+        </p>
+        <div class="post-actions">
+          <a href={`/posts/${slug}.pdf`} class="post-action">
+            Read PDF version
+          </a>
+          {
+            post.canonicalUrl && (
+              <a
+                href={post.canonicalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="post-action"
+              >
+                Read the original ↗
+              </a>
+            )
+          }
+        </div>
       </header>
 
       {hasContents && <TableOfContents outline={outline} />}
 
       <div class="dotted-rule post-divider"></div>
 
-      <section class="prose">
+      <section class="prose" data-pagefind-body>
         <Content />
       </section>
 

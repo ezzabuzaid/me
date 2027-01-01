@@ -133,8 +133,6 @@ I’m not keen about using the DSL in this context because It’ll be another qu
 
 Happy to hear from you if you have any thoughts, let me know in the comments
 
-Do you have product, company, or an agency and want to add it to writer.sh directory listing? if you’re a freelancer, please fill this form
-
 ## Closing Notes
 
 I have to admit that I’m still worried about this decision, DSLs have long history on how bad they become with time, whether learning curve, breaking changes, complexity (trying to be do more). Nevertheless, at this time it solves a problem and I only have time to deal with the present moment.
