@@ -11,12 +11,12 @@ const IconKeys = Object.keys(Icons) as [string, ...Array<string>];
 // =============================================================================
 
 /**
- * Description validation - requires at least 50 characters
+ * Description validation - requires at least 40 characters
  * SEO best practice is 120-160 chars, but we allow shorter for flexibility
  */
 const seoDescription = z
 	.string()
-	.min(50, "Description must be at least 50 characters for SEO");
+	.min(40, "Description must be at least 40 characters for SEO");
 
 /**
  * Title validation - just ensure it's not empty

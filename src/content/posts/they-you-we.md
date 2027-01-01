@@ -1,6 +1,6 @@
 ---
 title: "They, You, We"
-description: "An essay on a machine we rent and the knowledge we keep."
+description: "On a machine we rent and the knowledge we keep"
 publishedAt: "2027-01-01T00:00:00.00Z"
 featured: 1
 tags: ["AI"]
