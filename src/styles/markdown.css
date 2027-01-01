@@ -608,6 +608,26 @@ code[data-theme*=" "] span {
 }
 
 /* ============================================================================
+   PULL QUOTE — a sentence of the text, set large: <center class="pull">
+   ============================================================================ */
+
+.prose .pull {
+  max-width: 520px;
+  margin: 40px auto;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--accent);
+}
+
+@media (min-width: 840px) {
+  .prose .pull {
+    margin-block: 56px;
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+
+/* ============================================================================
    EPIGRAPH — the quotation that opens a chapter:
    <figure class="epigraph"><blockquote>, then <figcaption> for its source
    ============================================================================ */
