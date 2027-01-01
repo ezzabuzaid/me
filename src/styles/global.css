@@ -17,6 +17,8 @@
   --button-ink: #000;
   /* Pull quotes, in the blue that values have in code. */
   --accent: #0b4f8a;
+  /* Under links: soft, for a text with many, and still 3 to 1 on the page. */
+  --link-line: #7b98b1;
   --body: #1a1a1a;
   --muted: #757575;
   /* Grows with the reader's text size, but a long word still fits a phone. */
@@ -41,6 +43,7 @@
   --ink: #f2f2f2;
   --button-ink: #f2f2f2;
   --accent: #8dbde8;
+  --link-line: #56708a;
   --body: #dedede;
   --muted: #9b9b9b;
   --muted-on-paper: #a3a19d;

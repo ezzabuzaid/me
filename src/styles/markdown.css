@@ -133,13 +133,13 @@
 .prose a {
   font-weight: inherit;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-decoration: underline 1px var(--link-line);
+  text-underline-offset: 0.2em;
 }
 
 .prose a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .prose :is(ul, ol) {
