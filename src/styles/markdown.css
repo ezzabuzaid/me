@@ -608,6 +608,27 @@ code[data-theme*=" "] span {
 }
 
 /* ============================================================================
+   QUOTATION — the words of someone else: <blockquote class="quotation">. One
+   written with ">" is a side remark.
+   ============================================================================ */
+
+.prose .quotation {
+  margin: 32px 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.875rem;
+  letter-spacing: normal;
+}
+
+.prose .quotation a:not(:hover) {
+  text-decoration: none;
+}
+
+/* ============================================================================
    PULL QUOTE — a sentence of the text, set large: <center class="pull">
    ============================================================================ */
 
